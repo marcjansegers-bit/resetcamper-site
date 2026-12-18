@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Resetcamper</title>
 
 <meta name="description" content="De Resetcamper: een kleine campervan met een Reset-pakket. Maak ruimte voor God, de ander en jezelf.">
@@ -21,8 +21,9 @@
 
 <nav class="nav" aria-label="Hoofdmenu"><div class="wrap">
 <a href="#home" aria-label="De Resetcamper, naar de homepage"><span class="logo" role="img" aria-label="De Resetcamper"></span></a>
-<ul><li><a href="#verhaal" data-r="verhaal">Het verhaal</a></li><li><a href="#pakket" data-r="pakket">Reset-pakket</a></li><li><a href="#tracker" data-r="tracker">Resettracker</a></li><li><a href="#pilot" data-r="pilot">Pilot</a></li><li><a href="#vragen" data-r="vragen">Vragen</a></li></ul>
+<ul id="navlist"><li><a href="#verhaal" data-r="verhaal">Het verhaal</a></li><li><a href="#pakket" data-r="pakket">Reset-pakket</a></li><li><a href="#tracker" data-r="tracker">Resettracker</a></li><li><a href="#pilot" data-r="pilot">Pilot</a></li><li><a href="#vragen" data-r="vragen">Vragen</a></li></ul>
 <a class="btn gold" href="#boeken">Boek je reset</a>
+<button class="navtoggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlist"><span></span></button>
 </div></nav>
 
 <main id="main">
@@ -309,7 +310,7 @@
     var r=(location.hash||'#home').slice(1);if(!pages[r])r='home';
     document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!=='view-'+r});
     document.querySelectorAll('.nav ul a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===r)});
-    document.title=pages[r];var st=document.getElementById('sticky');if(st)st.classList.toggle('off',r==='boeken');window.scrollTo(0,0);
+    document.title=pages[r];var st=document.getElementById('sticky');if(st)st.dataset.r=r;if(typeof syncSticky==='function')syncSticky();var nv=document.querySelector('.nav');if(nv){nv.classList.remove('open');var tg=nv.querySelector('.navtoggle');if(tg)tg.setAttribute('aria-expanded','false')}window.scrollTo(0,0);
     document.querySelectorAll('#view-'+r+' .rv').forEach(function(e){e.classList.add('in')});
   }
   addEventListener('hashchange',route);route();
@@ -358,5 +359,10 @@
 })();
 </script>
 
+<script>
+function syncSticky(){var st=document.getElementById('sticky');if(!st)return;st.classList.toggle('on',window.scrollY>420&&st.dataset.r!=='boeken')}
+window.addEventListener('scroll',syncSticky,{passive:true});
+(function(){var nv=document.querySelector('.nav'),tg=nv.querySelector('.navtoggle');tg.addEventListener('click',function(){var o=nv.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false')});document.addEventListener('keydown',function(e){if(e.key==='Escape'){nv.classList.remove('open');tg.setAttribute('aria-expanded','false')}});window.addEventListener('resize',function(){if(window.innerWidth>960){nv.classList.remove('open')}})})();
+</script>
 </body>
 </html>

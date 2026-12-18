@@ -1,15 +1,92 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "beheer-resetcamper.vercel.app" }], "destination": "/admin/index.html" }
-  ],
   "redirects": [
-    { "source": "/admin/:path*", "has": [{ "type": "host", "value": "resetcamper.vercel.app" }], "destination": "https://beheer-resetcamper.vercel.app", "permanent": false },
-    { "source": "/admin", "has": [{ "type": "host", "value": "resetcamper.vercel.app" }], "destination": "https://beheer-resetcamper.vercel.app", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "beheer-resetcamper.vercel.app"
+        }
+      ],
+      "destination": "/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "resetcamper.vercel.app"
+        }
+      ],
+      "destination": "https://beheer-resetcamper.vercel.app",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "has": [
+        {
+          "type": "host",
+          "value": "resetcamper.vercel.app"
+        }
+      ],
+      "destination": "https://beheer-resetcamper.vercel.app",
+      "permanent": false
+    },
+    {
+      "source": "/admin/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "resetcamper.vercel.app"
+        }
+      ],
+      "destination": "https://beheer-resetcamper.vercel.app",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "beheer-resetcamper.vercel.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] },
-    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] },
-    { "source": "/api/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "beheer-resetcamper.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer | De Resetcamper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#E3A71A;--butter:#F2D98A;--brown:#2A2118;--sand:#F3E7CC;--heath:#4F5034;--glacier:#7FA8A6;--paper:#F8EDD8;--soft:#6B5E54;--line:#D9CBAE;--red:#9B3B2A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--brown);font:16px/1.55 Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:900;text-transform:lowercase;margin:0;line-height:1.1;color:var(--heath)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--soft);margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--gold);color:var(--brown);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.dark{background:var(--brown);color:var(--sand)}.btn.ghost{background:transparent;border:1.5px solid var(--line)}.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.top{background:var(--brown);color:var(--sand);position:sticky;top:0;z-index:20}
+.top .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.top .logo{height:40px;width:57px;background:url(../logo.png) center/contain no-repeat}
+.top .sp{flex:1}.top .who{font-size:14px;color:var(--butter)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 90px}
+.login{max-width:440px;margin:7vh auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px}
+.login h1{font-size:40px;margin-bottom:6px}
+.who-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+.who-pick button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;cursor:pointer;font-weight:600;position:relative}
+.who-pick button[aria-pressed=true]{border-color:var(--heath);box-shadow:0 0 0 3px rgba(227,167,26,.35)}
+.who-pick small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left}
+.stat b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--heath);line-height:1}
+.stat span{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:12px 16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--brown);border-color:var(--gold)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.bar input{flex:1 1 220px;max-width:340px}.bar select{width:auto;flex:0 0 auto}
+.list{display:grid;gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--heath)}
+.card .n{font-weight:600;font-size:17px}.card .m{font-size:14px;color:var(--soft)}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;background:#E9DDBF;color:var(--brown);white-space:nowrap}
+.pill.nieuw{background:var(--gold)}.pill.in_gesprek{background:var(--glacier);color:#fff}.pill.bevestigd{background:var(--heath);color:var(--sand)}.pill.afgerond{background:#cfd3b8}.pill.geannuleerd{background:#e3c9c2;color:var(--red)}
+.empty{text-align:center;color:var(--soft);padding:50px 10px}
+.panel{position:fixed;inset:0;z-index:30;display:none}
+.panel.open{display:block}
+.panel .shade{position:absolute;inset:0;background:rgba(42,33,24,.55)}
+.panel .sheet{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--sand);overflow:auto;padding:22px 22px 60px;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+.panel h2{font-size:34px;margin:4px 0 4px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:15px;margin:14px 0}
+.kv dt{color:var(--soft);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding-top:3px}.kv dd{margin:0;word-break:break-word}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hist{font-size:13px;color:var(--soft);border-left:3px solid var(--line);padding-left:12px;margin:8px 0}
+.hist div{margin:6px 0}
+.cal-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cal-h h2{font-size:30px;flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dn{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:center;padding:4px 0}
+.cal .d{min-height:88px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:5px;font-size:12px;overflow:hidden}
+.cal .d.o{opacity:.45}.cal .d.t{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,167,26,.4)}
+.cal .d i{font-style:normal;font-weight:600;display:block;margin-bottom:3px}
+.cal .e{display:block;border-radius:6px;padding:1px 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;cursor:pointer;border:0;width:100%;text-align:left}
+.cal .e.bevestigd{background:var(--heath);color:var(--sand)}.cal .e.open{background:var(--butter)}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--soft);margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--brown);color:var(--sand);padding:12px 20px;border-radius:999px;font-size:14px;z-index:50;display:none;max-width:90vw}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.card{grid-template-columns:1fr}.cal .d{min-height:62px;padding:3px}.cal .e{font-size:0;height:8px;padding:0}.row2{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><span class="logo" role="img" aria-label="De Resetcamper"></span><strong style="font-family:Fraunces,serif;text-transform:lowercase;font-weight:900;font-size:20px;color:var(--butter)">beheer</strong><span class="sp"></span><span class="who" id="who"></span><button class="btn ghost" id="out" style="display:none;color:var(--sand);border-color:rgba(243,231,204,.4);min-height:38px;padding:6px 14px">Uitloggen</button></div></div>
+
+<main id="login" class="login" hidden>
+  <h1>welkom terug</h1>
+  <p style="margin:6px 0 14px;color:var(--soft)">Kies wie je bent en log in met je eigen wachtwoord.</p>
+  <div class="who-pick" id="pick" role="group" aria-label="Wie ben je?"></div>
+  <label for="pw">Wachtwoord</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <div class="err" id="lerr" role="alert"></div>
+  <button class="btn dark" id="go" style="width:100%;margin-top:8px">Inloggen</button>
+</main>
+
+<main id="app" class="wrap" hidden>
+  <div id="notice"></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="boekingen" aria-selected="true">Boekingen</button>
+    <button role="tab" data-t="klanten" aria-selected="false">Klanten</button>
+    <button role="tab" data-t="kalender" aria-selected="false">Kalender</button>
+  </div>
+  <section id="t-boekingen">
+    <div class="bar"><input id="q" type="search" placeholder="Zoek op naam, e-mail of referentie" aria-label="Zoeken"><select id="fs" aria-label="Status"><option value="">Alle statussen</option></select><select id="fw" aria-label="Toegewezen"><option value="">Iedereen</option></select><a class="btn ghost" href="/api/admin/export" download>Export (CSV)</a></div>
+    <div class="list" id="blist"></div>
+  </section>
+  <section id="t-klanten" hidden>
+    <div class="bar"><input id="qk" type="search" placeholder="Zoek klant" aria-label="Zoeken"></div>
+    <div class="list" id="klist"></div>
+  </section>
+  <section id="t-kalender" hidden>
+    <div class="cal-h"><button class="btn ghost" id="pm" aria-label="Vorige maand">←</button><h2 id="cm"></h2><button class="btn ghost" id="nm" aria-label="Volgende maand">→</button></div>
+    <div class="cal" id="cal"></div>
+    <p class="note" style="margin-top:14px">Donkergroen is bevestigd en blokkeert de datum op de website. Geel is nog niet bevestigd.</p>
+  </section>
+</main>
+
+<div class="panel" id="panel"><div class="shade" id="shade"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ST={nieuw:'Nieuw',in_gesprek:'In gesprek',bevestigd:'Bevestigd',afgerond:'Afgerond',geannuleerd:'Geannuleerd'};
+var D={customers:[],bookings:[],users:[],user:null,mail:false},cm=new Date(),pick=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3200)}
+function api(a,body){
+  var o=body?{method:'POST',headers:{'Content-Type':'application/json','x-rc':'1'},body:JSON.stringify(body),credentials:'same-origin'}:{credentials:'same-origin'};
+  return fetch('/api/admin/'+a,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||'Er ging iets mis');e.status=r.status;throw e}return j})});
+}
+function fmtD(s){if(!s)return'';var p=s.split('-');return p[2]+'-'+p[1]+'-'+p[0]}
+function fmtT(s){try{return new Date(s).toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s}}
+function cust(id){return D.customers.filter(function(c){return c.id===id})[0]||{naam:'(onbekend)',email:''}}
+function nm(id){var u=D.users.filter(function(x){return x.id===id})[0];return u?u.naam.split(' ')[0]:''}
+function when(b){return b.startdatum?fmtD(b.startdatum)+' t/m '+fmtD(b.einddatum):(b.periode||'Nog niet bekend')+(b.flexibel?' (flexibel)':'')}
+
+/* ---------- login ---------- */
+function showLogin(msg){
+  $('app').hidden=true;$('login').hidden=false;$('out').style.display='none';$('who').textContent='';
+  api('users').then(function(r){
+    var h='';r.users.forEach(function(u){h+='<button type="button" data-u="'+esc(u.id)+'" aria-pressed="false">'+esc(u.naam)+(u.actief?'':'<small>wachtwoord nog niet ingesteld</small>')+'</button>'});
+    $('pick').innerHTML=h;
+    [].forEach.call($('pick').children,function(b){b.addEventListener('click',function(){pick=b.dataset.u;[].forEach.call($('pick').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('pw').focus()})});
+  });
+  $('lerr').textContent=msg||'';
+}
+function doLogin(){
+  if(!pick){$('lerr').textContent='Kies eerst wie je bent.';return}
+  $('go').disabled=true;$('lerr').textContent='';
+  api('login',{user:pick,password:$('pw').value}).then(function(){$('pw').value='';load()}).catch(function(e){$('lerr').textContent=e.message}).then(function(){$('go').disabled=false});
+}
+$('go').addEventListener('click',doLogin);
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+$('out').addEventListener('click',function(){api('logout',{}).then(function(){showLogin()})});
+
+/* ---------- laden ---------- */
+function load(){
+  return api('data').then(function(r){D=r;$('login').hidden=true;$('app').hidden=false;$('out').style.display='';$('who').textContent='Ingelogd als '+r.user.naam;render()}).catch(function(e){if(e.status===401)showLogin();else toast(e.message)});
+}
+function render(){
+  $('notice').innerHTML=D.mail?'':'<div class="note"><strong>Bevestigingsmails staan nog uit.</strong> Aanvragen worden wel opgeslagen. Voeg in Vercel SMTP_USER en SMTP_PASS toe om automatische mails te versturen.</div>';
+  var c={};Object.keys(ST).forEach(function(k){c[k]=0});D.bookings.forEach(function(b){c[b.status]=(c[b.status]||0)+1});
+  $('stats').innerHTML=[['nieuw','Nieuwe aanvragen'],['in_gesprek','In gesprek'],['bevestigd','Bevestigd']].map(function(x){return '<button class="stat" data-s="'+x[0]+'"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></button>'}).join('')+'<button class="stat" data-s=""><b>'+D.customers.length+'</b><span>Klanten</span></button>';
+  [].forEach.call($('stats').children,function(b,i){b.addEventListener('click',function(){if(i<3){tab('boekingen');$('fs').value=b.dataset.s;renderB()}else tab('klanten')})});
+  var fs=$('fs'),cur=fs.value;fs.innerHTML='<option value="">Alle statussen</option>'+Object.keys(ST).map(function(k){return '<option value="'+k+'">'+ST[k]+'</option>'}).join('');fs.value=cur;
+  var fw=$('fw'),cw=fw.value;fw.innerHTML='<option value="">Iedereen</option>'+D.users.map(function(u){return '<option value="'+esc(u.id)+'">'+esc(u.naam)+'</option>'}).join('')+'<option value="-">Niet toegewezen</option>';fw.value=cw;
+  renderB();renderK();renderC();
+}
+function tab(t){[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});['boekingen','klanten','kalender'].forEach(function(x){$('t-'+x).hidden=x!==t})}
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){tab(b.dataset.t)})});
+
+/* ---------- boekingen ---------- */
+function renderB(){
+  var q=$('q').value.trim().toLowerCase(),s=$('fs').value,w=$('fw').value;
+  var rows=D.bookings.slice().sort(function(a,b){return b.createdAt.localeCompare(a.createdAt)}).filter(function(b){
+    var c=cust(b.customerId);
+    if(s&&b.status!==s)return false;
+    if(w==='-'&&b.toegewezen)return false;if(w&&w!=='-'&&b.toegewezen!==w)return false;
+    return !q||(c.naam+' '+c.email+' '+b.ref).toLowerCase().indexOf(q)>-1;
+  });
+  $('blist').innerHTML=rows.length?rows.map(function(b){var c=cust(b.customerId);
+    return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(c.naam)+'</div><div class="m">'+esc(b.duur)+' · '+esc(b.wie)+' · '+esc(when(b))+'</div><div class="m">'+esc(b.ref)+' · '+fmtT(b.createdAt)+(b.toegewezen?' · '+esc(nm(b.toegewezen)):'')+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status]||b.status)+'</span></div></button>'}).join(''):'<div class="empty">Nog geen boekingen. Zodra iemand zich aanmeldt via de website verschijnt de aanvraag hier.</div>';
+  [].forEach.call($('blist').children,function(el){if(el.dataset.ref)el.addEventListener('click',function(){openB(el.dataset.ref)})});
+}
+['q','fs','fw'].forEach(function(i){$(i).addEventListener('input',renderB)});
+
+function closeP(){$('panel').classList.remove('open')}
+$('shade').addEventListener('click',closeP);document.addEventListener('keydown',function(e){if(e.key==='Escape')closeP()});
+function openP(html){$('sheet').innerHTML=html;$('panel').classList.add('open');$('sheet').scrollTop=0;var x=$('sheet').querySelector('[data-close]');if(x)x.addEventListener('click',closeP)}
+
+function openB(ref){
+  var b=D.bookings.filter(function(x){return x.ref===ref})[0];if(!b)return;var c=cust(b.customerId);
+  var so=Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(b.status===k?' selected':'')+'>'+ST[k]+'</option>'}).join('');
+  var uo='<option value="">Niemand</option>'+D.users.map(function(u){return '<option value="'+esc(u.id)+'"'+(b.toegewezen===u.id?' selected':'')+'>'+esc(u.naam)+'</option>'}).join('');
+  var hist=(b.historie||[]).slice().reverse().map(function(h){return '<div>'+fmtT(h.op)+' · '+esc(h.wat)+(h.door?' ('+esc(h.door)+')':'')+'</div>'}).join('');
+  openP('<button class="btn ghost" data-close style="min-height:38px;padding:6px 14px">Sluiten</button>'+
+   '<h2>'+esc(c.naam)+'</h2><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span> <span style="color:var(--soft);font-size:13px">'+esc(b.ref)+'</span>'+
+   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Telefoon</dt><dd>'+(c.tel?'<a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+'</a>':'-')+'</dd><dt>Reset</dt><dd>'+esc(b.duur)+'</dd><dt>Met wie</dt><dd>'+esc(b.wie)+' ('+esc(b.aantal)+')</dd><dt>Wanneer</dt><dd>'+esc(when(b))+'</dd><dt>Extra</dt><dd>'+(b.extras&&b.extras.length?esc(b.extras.join(', ')):'-')+'</dd><dt>Bericht</dt><dd>'+(esc(b.bericht)||'-')+'</dd><dt>Mails</dt><dd>'+(b.mail&&b.mail.bevestiging?'Bevestiging verstuurd':'Nog geen bevestiging verstuurd')+'</dd></dl>'+
+   '<div class="row2"><div><label for="d-s">Status</label><select id="d-s">'+so+'</select></div><div><label for="d-t">Toegewezen aan</label><select id="d-t">'+uo+'</select></div></div>'+
+   '<div class="row2"><div><label for="d-a">Startdatum</label><input type="date" id="d-a" value="'+esc(b.startdatum)+'"></div><div><label for="d-e">Einddatum</label><input type="date" id="d-e" value="'+esc(b.einddatum)+'"></div></div>'+
+   '<label for="d-n">Notities (alleen voor jullie)</label><textarea id="d-n">'+esc(b.notities)+'</textarea>'+
+   '<div class="err" id="d-err" role="alert"></div>'+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn dark" id="d-save">Opslaan</button><button class="btn ghost" id="d-mail">Bevestigingsmail opnieuw sturen</button><button class="btn ghost" id="d-cust">Naar klant</button></div>'+
+   '<h3 style="margin:26px 0 6px;font-size:22px">geschiedenis</h3><div class="hist">'+hist+'</div>');
+  $('d-save').addEventListener('click',function(){
+    $('d-save').disabled=true;$('d-err').textContent='';
+    var body={ref:b.ref,status:$('d-s').value,toegewezen:$('d-t').value,notities:$('d-n').value,startdatum:$('d-a').value};
+    if($('d-e').value)body.einddatum=$('d-e').value;
+    api('booking',body).then(function(r){var i=D.bookings.findIndex(function(x){return x.ref===b.ref});D.bookings[i]=r.booking;render();toast('Opgeslagen');openB(b.ref)}).catch(function(e){$('d-err').textContent=e.message}).then(function(){var s=$('d-save');if(s)s.disabled=false});
+  });
+  $('d-mail').addEventListener('click',function(){
+    if(!confirm('Bevestigingsmail opnieuw sturen naar '+c.email+'?'))return;
+    api('mail',{ref:b.ref}).then(function(){toast('Mail verstuurd');load().then(function(){openB(b.ref)})}).catch(function(e){$('d-err').textContent=e.message});
+  });
+  $('d-cust').addEventListener('click',function(){openK(c.id)});
+}
+
+/* ---------- klanten ---------- */
+function renderK(){
+  var q=$('qk').value.trim().toLowerCase();
+  var rows=D.customers.slice().sort(function(a,b){return a.naam.localeCompare(b.naam)}).filter(function(c){return !q||(c.naam+' '+c.email+' '+c.tel).toLowerCase().indexOf(q)>-1});
+  $('klist').innerHTML=rows.length?rows.map(function(c){var n=D.bookings.filter(function(b){return b.customerId===c.id}).length;
+    return '<button class="card" data-id="'+esc(c.id)+'"><div><div class="n">'+esc(c.naam)+'</div><div class="m">'+esc(c.email)+(c.tel?' · '+esc(c.tel):'')+'</div></div><div class="m">'+n+' '+(n===1?'aanvraag':'aanvragen')+'</div></button>'}).join(''):'<div class="empty">Nog geen klanten.</div>';
+  [].forEach.call($('klist').children,function(el){if(el.dataset.id)el.addEventListener('click',function(){openK(el.dataset.id)})});
+}
+$('qk').addEventListener('input',renderK);
+function openK(id){
+  var c=D.customers.filter(function(x){return x.id===id})[0];if(!c)return;
+  var bs=D.bookings.filter(function(b){return b.customerId===id}).sort(function(a,b){return b.createdAt.localeCompare(a.createdAt)});
+  openP('<button class="btn ghost" data-close style="min-height:38px;padding:6px 14px">Sluiten</button><h2>'+esc(c.naam)+'</h2>'+
+   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Sinds</dt><dd>'+fmtT(c.createdAt)+'</dd><dt>Toestemming</dt><dd>'+(c.toestemmingOp?fmtT(c.toestemmingOp):'-')+'</dd></dl>'+
+   '<label for="k-n">Naam</label><input id="k-n" value="'+esc(c.naam)+'"><label for="k-t">Telefoon</label><input id="k-t" value="'+esc(c.tel)+'" inputmode="tel">'+
+   '<label for="k-o">Notities (alleen voor jullie)</label><textarea id="k-o">'+esc(c.notities)+'</textarea>'+(c.notitiesDoor?'<div style="font-size:12px;color:var(--soft)">Laatst bijgewerkt door '+esc(c.notitiesDoor)+'</div>':'')+
+   '<div class="err" id="k-err" role="alert"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn dark" id="k-save">Opslaan</button></div>'+
+   '<h3 style="margin:26px 0 8px;font-size:22px">aanvragen</h3><div class="list">'+bs.map(function(b){return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(b.duur)+'</div><div class="m">'+esc(when(b))+' · '+esc(b.ref)+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span></div></button>'}).join('')+'</div>'+
+   '<div class="note" style="margin-top:28px"><strong>Gegevens verwijderen (AVG).</strong> Wil deze persoon dat zijn of haar gegevens weg zijn? Dit verwijdert de klant en alle aanvragen. Het kan niet ongedaan worden gemaakt.<div style="margin-top:10px"><button class="btn red" id="k-del">Klant en aanvragen verwijderen</button></div></div>');
+  [].forEach.call($('sheet').querySelectorAll('.card[data-ref]'),function(el){el.addEventListener('click',function(){openB(el.dataset.ref)})});
+  $('k-save').addEventListener('click',function(){api('customer',{id:id,naam:$('k-n').value,tel:$('k-t').value,notities:$('k-o').value}).then(function(r){var i=D.customers.findIndex(function(x){return x.id===id});D.customers[i]=r.customer;render();toast('Opgeslagen')}).catch(function(e){$('k-err').textContent=e.message})});
+  $('k-del').addEventListener('click',function(){
+    var t=prompt('Typ VERWIJDER om '+c.naam+' en alle aanvragen definitief te verwijderen.');
+    if(t!=='VERWIJDER')return;
+    api('delete',{customerId:id,bevestig:'VERWIJDER'}).then(function(r){closeP();toast('Verwijderd ('+r.verwijderd+' aanvragen)');load()}).catch(function(e){$('k-err').textContent=e.message});
+  });
+}
+
+/* ---------- kalender ---------- */
+var MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderC(){
+  var y=cm.getFullYear(),m=cm.getMonth();$('cm').textContent=MN[m]+' '+y;
+  var first=new Date(y,m,1),off=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=iso(new Date());
+  var h=['ma','di','wo','do','vr','za','zo'].map(function(d){return '<div class="dn">'+d+'</div>'}).join('');
+  for(var i=0;i<off;i++)h+='<div class="d o"></div>';
+  for(var d=1;d<=days;d++){
+    var key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var ev=D.bookings.filter(function(b){return b.status!=='geannuleerd'&&b.status!=='afgerond'&&b.startdatum&&b.einddatum&&b.startdatum<=key&&key<b.einddatum}).map(function(b){return '<button class="e '+(b.status==='bevestigd'?'bevestigd':'open')+'" data-ref="'+esc(b.ref)+'" title="'+esc(cust(b.customerId).naam)+'">'+esc(cust(b.customerId).naam)+'</button>'}).join('');
+    h+='<div class="d'+(key===today?' t':'')+'"><i>'+d+'</i>'+ev+'</div>';
+  }
+  $('cal').innerHTML=h;
+  [].forEach.call($('cal').querySelectorAll('.e'),function(el){el.addEventListener('click',function(){openB(el.dataset.ref)})});
+}
+$('pm').addEventListener('click',function(){cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderC()});
+$('nm').addEventListener('click',function(){cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderC()});
+cm=new Date(2027,2,1);if(new Date()>cm)cm=new Date();
+
+api('me').then(function(){load()}).catch(function(){showLogin()});
+})();
+</script>
+</body>
+</html>

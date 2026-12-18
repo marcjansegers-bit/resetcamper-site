@@ -1,0 +1,143 @@
+// Beheer-API (alleen met inlog). Eén functie voor alle acties.
+const store = require('../../lib/store');
+const auth = require('../../lib/auth');
+const mail = require('../../lib/mail');
+const { STATUSES, isDate, endFor, overlap } = require('../../lib/booking');
+
+const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+const send = (res, code, obj) => { res.setHeader('Cache-Control', 'no-store'); res.status(code).json(obj); };
+
+function csvCell(v) {
+  let s = Array.isArray(v) ? v.join('; ') : String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // CSV-injectie voorkomen
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+module.exports = async (req, res) => {
+  const action = String(req.query.action || '');
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+
+  if (action === 'users') return send(res, 200, { users: auth.publicUsers() });
+
+  if (action === 'login') {
+    if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+    const u = auth.userById(String(body.user || ''));
+    if (!u) return send(res, 400, { error: 'Kies wie er inlogt.' });
+    if (!auth.configured(u)) return send(res, 503, { error: `Het wachtwoord voor ${u.naam} is nog niet ingesteld.` });
+    const who = auth.ip(req);
+    if ((await store.failCount('login', who, 15 * 60 * 1000)) >= 8) return send(res, 429, { error: 'Te veel pogingen. Probeer het over 15 minuten opnieuw.' });
+    if (auth.checkPassword(u, String(body.password || ''))) {
+      res.setHeader('Set-Cookie', auth.makeCookie(u));
+      return send(res, 200, { ok: true, user: { id: u.id, naam: u.naam } });
+    }
+    await store.hit('login', who, 15 * 60 * 1000, 1000);
+    await new Promise((r) => setTimeout(r, 700));
+    return send(res, 401, { error: 'Onjuist wachtwoord.' });
+  }
+  if (action === 'logout') { res.setHeader('Set-Cookie', auth.clearCookie()); return send(res, 200, { ok: true }); }
+
+  const me = auth.currentUser(req);
+  if (!me) return send(res, 401, { error: 'Niet ingelogd.' });
+  if (req.method !== 'GET' && req.headers['x-rc'] !== '1') return send(res, 403, { error: 'Ongeldig verzoek.' });
+
+  try {
+    if (action === 'me') return send(res, 200, { ok: true, user: { id: me.id, naam: me.naam }, users: auth.USERS.map((u) => ({ id: u.id, naam: u.naam })), mail: mail.configured() });
+
+    if (action === 'data') {
+      const [customers, bookings] = await Promise.all([store.readAll('crm/customers/'), store.readAll('crm/bookings/')]);
+      return send(res, 200, { customers, bookings, mail: mail.configured(), user: { id: me.id, naam: me.naam }, users: auth.USERS.map((u) => ({ id: u.id, naam: u.naam })) });
+    }
+
+    if (action === 'export') {
+      const [customers, bookings] = await Promise.all([store.readAll('crm/customers/'), store.readAll('crm/bookings/')]);
+      const cmap = Object.fromEntries(customers.map((c) => [c.id, c]));
+      const head = ['Referentie', 'Status', 'Toegewezen', 'Naam', 'E-mail', 'Telefoon', 'Duur', 'Gezelschap', 'Aantal', 'Start', 'Einde', 'Periode', 'Flexibel', 'Extra', 'Bericht', 'Notities', 'Aangemaakt'];
+      const rows = bookings.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((b) => {
+        const c = cmap[b.customerId] || {};
+        return [b.ref, b.status, b.toegewezen, c.naam, c.email, c.tel, b.duur, b.wie, b.aantal, b.startdatum, b.einddatum, b.periode, b.flexibel ? 'ja' : 'nee', b.extras, b.bericht, b.notities, b.createdAt].map(csvCell).join(',');
+      });
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="resetcamper-boekingen.csv"');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send('\ufeff' + [head.map(csvCell).join(','), ...rows].join('\n'));
+    }
+
+    if (action === 'booking') {
+      const ref = str(body.ref, 20);
+      if (!/^RC-[0-9A-F]{8}$/.test(ref)) return send(res, 400, { error: 'Ongeldige referentie.' });
+      const p = store.P.booking(ref);
+      const b = await store.readJson(p);
+      if (!b) return send(res, 404, { error: 'Boeking niet gevonden.' });
+      const now = new Date().toISOString();
+      const log = [];
+      if (body.status !== undefined) {
+        if (!STATUSES.includes(body.status)) return send(res, 400, { error: 'Ongeldige status.' });
+        if (body.status !== b.status) { log.push(`Status: ${b.status} → ${body.status}`); b.status = body.status; }
+      }
+      if (body.startdatum !== undefined) {
+        const s = str(body.startdatum, 10);
+        if (s && !isDate(s)) return send(res, 400, { error: 'Ongeldige datum.' });
+        b.startdatum = s; b.einddatum = isDate(body.einddatum) ? body.einddatum : endFor(b.duur, s);
+        log.push(`Periode: ${b.startdatum || '-'} t/m ${b.einddatum || '-'}`);
+      } else if (body.einddatum !== undefined && isDate(body.einddatum)) { b.einddatum = body.einddatum; }
+      if (b.status === 'bevestigd' && b.startdatum && b.einddatum) {
+        const all = await store.readAll('crm/bookings/');
+        const clash = all.find((x) => x.ref !== b.ref && x.status === 'bevestigd' && x.startdatum && overlap(b.startdatum, b.einddatum, x.startdatum, x.einddatum));
+        if (clash) return send(res, 409, { error: `Overlapt met bevestigde boeking ${clash.ref}.` });
+      }
+      if (body.notities !== undefined && str(body.notities, 4000) !== (b.notities || '')) { b.notities = str(body.notities, 4000); log.push('Notitie bijgewerkt'); }
+      if (body.toegewezen !== undefined) {
+        const t = body.toegewezen === '' ? '' : (auth.userById(String(body.toegewezen)) || {}).id;
+        if (t === undefined) return send(res, 400, { error: 'Onbekende persoon.' });
+        if (t !== (b.toegewezen || '')) { b.toegewezen = t; log.push(`Toegewezen aan: ${t ? auth.userById(t).naam : 'niemand'}`); }
+      }
+      b.updatedAt = now;
+      log.forEach((wat) => b.historie.push({ op: now, wat, door: me.naam }));
+      await store.writeJson(p, b);
+      return send(res, 200, { ok: true, booking: b });
+    }
+
+    if (action === 'customer') {
+      const id = str(body.id, 32);
+      if (!/^[0-9a-f]{16}$/.test(id)) return send(res, 400, { error: 'Ongeldig id.' });
+      const p = store.P.customer(id);
+      const c = await store.readJson(p);
+      if (!c) return send(res, 404, { error: 'Klant niet gevonden.' });
+      if (body.naam !== undefined) c.naam = str(body.naam, 120) || c.naam;
+      if (body.tel !== undefined) c.tel = str(body.tel, 40);
+      if (body.notities !== undefined) c.notities = str(body.notities, 4000);
+      if (body.notities !== undefined) c.notitiesDoor = me.naam;
+      c.updatedAt = new Date().toISOString();
+      await store.writeJson(p, c);
+      return send(res, 200, { ok: true, customer: c });
+    }
+
+    if (action === 'delete') { // AVG: klant en alle bijbehorende boekingen verwijderen
+      const id = str(body.customerId, 32);
+      if (!/^[0-9a-f]{16}$/.test(id)) return send(res, 400, { error: 'Ongeldig id.' });
+      if (body.bevestig !== 'VERWIJDER') return send(res, 400, { error: 'Bevestiging ontbreekt.' });
+      const bookings = (await store.readAll('crm/bookings/')).filter((b) => b.customerId === id);
+      await Promise.all(bookings.map((b) => store.remove(store.P.booking(b.ref))));
+      await store.remove(store.P.customer(id));
+      return send(res, 200, { ok: true, verwijderd: bookings.length });
+    }
+
+    if (action === 'mail') {
+      const ref = str(body.ref, 20);
+      const b = await store.readJson(store.P.booking(ref));
+      if (!b) return send(res, 404, { error: 'Boeking niet gevonden.' });
+      const c = await store.readJson(store.P.customer(b.customerId));
+      if (!c) return send(res, 404, { error: 'Klant niet gevonden.' });
+      if (!mail.configured()) return send(res, 503, { error: 'Mail is nog niet ingesteld (SMTP_USER en SMTP_PASS).' });
+      await mail.sendConfirmation(b, c);
+      b.mail = { ...(b.mail || {}), bevestiging: true };
+      b.historie.push({ op: new Date().toISOString(), wat: 'Bevestigingsmail opnieuw verstuurd', door: me.naam });
+      await store.writeJson(store.P.booking(ref), b);
+      return send(res, 200, { ok: true });
+    }
+
+    return send(res, 404, { error: 'Onbekende actie.' });
+  } catch (e) {
+    return send(res, 500, { error: 'Er ging iets mis op de server.' });
+  }
+};

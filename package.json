@@ -1,0 +1,9 @@
+{
+  "name": "resetcamper-site",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@vercel/blob": "^3.0.0",
+    "nodemailer": "^7.0.0"
+  }
+}

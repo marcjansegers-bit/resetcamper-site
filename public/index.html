@@ -213,6 +213,16 @@
 
 <section class="finalcta grain" style="--bg:url(img/7-camper-meer.jpg)"><div class="wrap"><h2>klaar om even te resetten?</h2><p>Vraag je reset aan in een paar stappen. Geen betaling nu, geen verplichtingen.</p><a class="btn gold" href="#boeken">Boek je reset</a></div></section>
 </div>
+<div class="view" id="view-privacy" hidden>
+<header class="phead grain"><div class="wrap"><div class="crumb"><a href="#home">Home</a> &nbsp;/&nbsp; privacy</div><h1>privacy</h1><p>Hoe we omgaan met jouw gegevens.</p></div></header>
+<section class="s faq"><div class="wrap" style="max-width:760px">
+<details open><summary>Wie is verantwoordelijk?</summary><p>De Resetcamper. Je bereikt ons via Resetcamper@gmail.com.</p></details>
+<details open><summary>Welke gegevens bewaren we en waarom?</summary><p>Alleen wat je invult in het boekingsformulier: naam, e-mailadres, telefoonnummer (als je dat invult), je voorkeuren en je bericht. We gebruiken die om contact met je op te nemen over je aanvraag en om een eventuele boeking te regelen.</p></details>
+<details open><summary>Hoe lang bewaren we ze?</summary><p>Maximaal 24 maanden na ons laatste contact, tenzij je eerder vraagt om verwijdering.</p></details>
+<details open><summary>Wie ziet ze?</summary><p>Alleen de twee beheerders van De Resetcamper. We delen je gegevens niet met anderen voor marketing. Technisch draait de site op Vercel (hosting en opslag) en versturen we e-mail via Google (Gmail).</p></details>
+<details open><summary>Wat zijn jouw rechten?</summary><p>Je kunt je gegevens inzien, laten corrigeren of laten verwijderen. Mail ons en we regelen het. Kom je er met ons niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p></details>
+</div></section>
+</div>
 <div class="view" id="view-boeken" hidden>
 
 <header class="bhero grain"><div class="wrap pgrid"><div>
@@ -259,7 +269,9 @@
 <div><label class="l" for="email">E-mail</label><input type="email" id="email" autocomplete="email"><div class="err" id="e-email">Vul een geldig e-mailadres in.</div></div></div>
 <label class="l" for="tel">Telefoon (niet verplicht)</label><input type="tel" id="tel" autocomplete="tel">
 <label class="l" for="bericht">Wat zoek je in een reset?</label><textarea id="bericht" placeholder="Eén of twee zinnen is genoeg."></textarea>
-<label class="chk"><input type="checkbox" id="akkoord"> Ik vind het goed dat De Resetcamper mijn gegevens gebruikt om contact met me op te nemen over deze aanvraag.</label>
+<label class="chk"><input type="checkbox" id="akkoord"> Ik vind het goed dat De Resetcamper mijn gegevens gebruikt om contact met me op te nemen over deze aanvraag. <a href="#privacy" target="_blank" rel="noopener">Lees hoe we met je gegevens omgaan</a>.</label>
+<div class="err" id="e-bezet">Deze periode is al bezet. Kies een andere datum.</div>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="err" id="e-akkoord">Vink dit aan om je aanvraag te versturen.</div>
 <button class="btn dark" type="submit" style="margin:8px 0 8px">Verstuur aanvraag</button></div>
 </div>
@@ -300,12 +312,12 @@
 <div><span class="logo" role="img" aria-label="De Resetcamper"></span><p class="hand" style="font-size:20px;color:var(--glacier);margin-top:14px">rust, ontmoeting en een nieuwe koers</p></div>
 <div><h4>De site</h4><ul><li><a href="#verhaal">Het verhaal</a></li><li><a href="#pakket">Reset-pakket</a></li><li><a href="#tracker">Resettracker</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#vragen">Vragen</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="#boeken">Boek je reset</a></li><li>Resetcamper@gmail.com</li></ul></div>
-<div class="fine">Je gegevens gebruiken we alleen om contact met je op te nemen over je aanvraag.</div>
+<div class="fine">Je gegevens gebruiken we alleen om contact met je op te nemen over je aanvraag. <a href="#privacy">Privacy</a></div>
 </div></footer>
 
 <script>
 (function(){
-  var pages={home:'De Resetcamper',verhaal:'Het verhaal | De Resetcamper',pakket:'Reset-pakket | De Resetcamper',tracker:'Resettracker | De Resetcamper',pilot:'Pilot 2027 | De Resetcamper',vragen:'Vragen | De Resetcamper',boeken:'Boek je reset | De Resetcamper'};
+  var pages={home:'De Resetcamper',verhaal:'Het verhaal | De Resetcamper',pakket:'Reset-pakket | De Resetcamper',tracker:'Resettracker | De Resetcamper',pilot:'Pilot 2027 | De Resetcamper',vragen:'Vragen | De Resetcamper',privacy:'Privacy | De Resetcamper',boeken:'Boek je reset | De Resetcamper'};
   function route(){
     var r=(location.hash||'#home').slice(1);if(!pages[r])r='home';
     document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!=='view-'+r});
@@ -332,6 +344,10 @@
   function steps(){var b=document.querySelectorAll('.bsec');var ok=[!!radio('duur'),!!radio('wie'),!!(when()),false,!!($('naam').value.trim()&&/^\S+@\S+\.\S+$/.test($('email').value.trim())&&$('akkoord').checked)];b.forEach(function(e,i){e.classList.toggle('done',ok[i])})}
   function update(){steps();setS('s-duur',radio('duur'));var w=radio('wie');setS('s-wie',w?w+', '+$('aantal').value+(Number($('aantal').value)===1?' persoon':' personen'):'');setS('s-wanneer',when())}
   f.addEventListener('input',update);f.addEventListener('change',update);update();
+  var busy=[];fetch('/api/availability').then(function(r){return r.json()}).then(function(j){busy=j.busy||[]}).catch(function(){});
+  function addD(iso,n){var d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+  function chkBusy(){var st=$('start').value,du=radio('duur');if(!st||!du){show('e-bezet',false);return}var n=du==='Een weekend'?2:du==='Een midweek'?4:7,en=addD(st,n);show('e-bezet',busy.some(function(x){return st<x.end&&x.start<en}))}
+  $('start').addEventListener('change',chkBusy);f.addEventListener('change',chkBusy);
   function show(id,on){$(id).classList.toggle('show',on)}
   f.addEventListener('submit',async function(e){
     e.preventDefault();
@@ -340,21 +356,26 @@
     var first=null;c.forEach(function(x){show(x[0],!x[1]);if(!x[1]){ok=false;if(!first)first=x[0]}});
     if(!ok){$(first).scrollIntoView({block:'center'});return}
     var extras=[['x-gebed','stilte en gebed'],['x-gesprek','gespreksvragen'],['x-plekken','kampeerplekken'],['x-tracker','Resettracker eerst']].filter(function(x){return $(x[0]).checked}).map(function(x){return x[1]});
-    var ref='RC-'+Date.now().toString(36).toUpperCase().slice(-6);
-    var rec={ref:ref,naam:naam,email:email,tel:$('tel').value.trim(),duur:radio('duur'),wie:radio('wie'),aantal:Number($('aantal').value),startdatum:$('start').value,periode:$('seizoen').value,flexibel:$('flex').checked,extras:extras,bericht:$('bericht').value.trim(),ontvangen:new Date().toISOString()};
-    $('msg').textContent='Even geduld...';
+    var rec={naam:naam,email:email,tel:$('tel').value.trim(),duur:radio('duur'),wie:radio('wie'),aantal:Number($('aantal').value),startdatum:$('start').value,periode:$('seizoen').value,flexibel:$('flex').checked,extras:extras,bericht:$('bericht').value.trim(),akkoord:true,website:$('website').value};
+    var ref='',mailed=false,btn=f.querySelector('button[type=submit]');if(btn)btn.disabled=true;
+    $('msg').textContent='Even geduld...';show('e-bezet',false);
     try{
-      if(db){await db.doc('aanvragen/'+ref).set(rec)}
-      else{
-        var body=['Referentie: '+ref,'Naam: '+naam,'E-mail: '+email,'Telefoon: '+rec.tel,'Duur: '+rec.duur,'Gezelschap: '+rec.wie+' ('+rec.aantal+')','Wanneer: '+when(),'Extra: '+extras.join(', '),'','Bericht: '+rec.bericht].join('\n');
-        window.location.href='mailto:Resetcamper@gmail.com?subject='+encodeURIComponent('Aanvraag Resetcamper '+ref)+'&body='+encodeURIComponent(body);
-      }
-      $('t-naam').textContent=naam;if(!db){$('t-ref').insertAdjacentHTML('afterend','<p style="margin-top:12px">Je mailprogramma opent met je aanvraag. Verstuur die mail om je aanvraag door te geven.</p>')}$('t-ref').textContent='Referentie '+ref;
+      var r=await fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+      var j=await r.json().catch(function(){return{}});
+      if(r.status===409){show('e-bezet',true);$('e-bezet').scrollIntoView({block:'center'});$('msg').textContent='';if(btn)btn.disabled=false;return}
+      if(!r.ok||!j.ok)throw new Error(j.error||'fout');
+      ref=j.ref;mailed=!!j.bevestigingsmail;
+    }catch(err){
+      if(btn)btn.disabled=false;
+      $('msg').innerHTML='Versturen lukt nu niet. Probeer het zo nog eens, of mail ons op <a href="mailto:Resetcamper@gmail.com">Resetcamper@gmail.com</a>.';return;
+    }
+    try{
+      $('msg').textContent='';
+      $('t-naam').textContent=naam;$('t-ref').textContent='Referentie '+ref;
+      if(mailed){$('t-ref').insertAdjacentHTML('afterend','<p style="margin-top:12px">We hebben je een bevestiging gemaild op '+email.replace(/[<>&"]/g,'')+'. Staat hij er niet? Kijk even in je spam.</p>')}
       $('t-sum').textContent=(rec.duur+' '+rec.wie).toLowerCase();
       f.hidden=true;$('thanks').hidden=false;window.scrollTo(0,0);
-    }catch(err){
-      $('msg').textContent='Versturen lukt nu niet. Mail ons gerust op Resetcamper@gmail.com.';
-    }
+    }catch(err){}
   });
 })();
 </script>

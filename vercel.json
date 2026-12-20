@@ -93,5 +93,23 @@
         }
       ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page?p=index"
+    },
+    {
+      "source": "/:p(hoe-het-werkt|camper|pilot|over-ons|vragen|boeken|privacy)",
+      "destination": "/api/page?p=:p"
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "templates/**"
+    },
+    "api/admin/[action].js": {
+      "includeFiles": "templates/**"
+    }
+  }
 }

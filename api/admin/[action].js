@@ -3,6 +3,7 @@ const store = require('../../lib/store');
 const auth = require('../../lib/auth');
 const mail = require('../../lib/mail');
 const { STATUSES, isDate, endFor, overlap } = require('../../lib/booking');
+const cms = require('../../lib/cms');
 
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const send = (res, code, obj) => { res.setHeader('Cache-Control', 'no-store'); res.status(code).json(obj); };
@@ -134,6 +135,23 @@ module.exports = async (req, res) => {
       b.historie.push({ op: new Date().toISOString(), wat: 'Bevestigingsmail opnieuw verstuurd', door: me.naam });
       await store.writeJson(store.P.booking(ref), b);
       return send(res, 200, { ok: true });
+    }
+
+    if (action === 'content') { // websiteteksten: velden, standaardtekst en wat is aangepast
+      const doc = await cms.load(store);
+      return send(res, 200, { fields: cms.SCHEMA, defaults: cms.defaults(), values: doc.values || {}, updatedAt: doc.updatedAt || '', door: doc.door || '' });
+    }
+
+    if (action === 'content-save') {
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const doc = await cms.load(store);
+      if (String(body.updatedAt || '') !== String(doc.updatedAt || '')) {
+        return send(res, 409, { error: `${doc.door || 'Iemand anders'} heeft de teksten net ook aangepast. Herlaad de pagina en probeer het opnieuw.` });
+      }
+      const { values, errors } = cms.clean(body.values);
+      if (errors.length) return send(res, 400, { error: errors.join(' ') });
+      const saved = await cms.save(store, values, me.naam);
+      return send(res, 200, { ok: true, values: saved.values, updatedAt: saved.updatedAt, door: saved.door });
     }
 
     return send(res, 404, { error: 'Onbekende actie.' });

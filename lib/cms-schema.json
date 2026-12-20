@@ -1,0 +1,933 @@
+[
+ {
+  "key": "home.titel",
+  "label": "Grote kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.lead",
+  "label": "Zin onder de kop",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.noot",
+  "label": "Kleine regel onder de knop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.stelling",
+  "label": "Stelling (Enter = nieuwe regel)",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.stelling_tekst",
+  "label": "Tekst bij de stelling",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema1",
+  "label": "Thema 1: woord",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema1_tekst",
+  "label": "Thema 1: uitleg",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema2",
+  "label": "Thema 2: woord",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema2_tekst",
+  "label": "Thema 2: uitleg",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema3",
+  "label": "Thema 3: woord",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.thema3_tekst",
+  "label": "Thema 3: uitleg",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.werkt_titel",
+  "label": "Zo werkt het: kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.werkt_lead",
+  "label": "Zo werkt het: zin eronder",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.camper_titel",
+  "label": "Camper: kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.camper_lead",
+  "label": "Camper: zin eronder",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.pilot_titel",
+  "label": "Pilot: kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.pilot_lead",
+  "label": "Pilot: tekst",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.slot_titel",
+  "label": "Afsluiter: kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.slot_tekst",
+  "label": "Afsluiter: tekst",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "stap1.titel",
+  "label": "Stap 1: titel",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap1.tekst",
+  "label": "Stap 1: uitleg",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap2.titel",
+  "label": "Stap 2: titel",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap2.tekst",
+  "label": "Stap 2: uitleg",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap3.titel",
+  "label": "Stap 3: titel",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap3.tekst",
+  "label": "Stap 3: uitleg",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap4.titel",
+  "label": "Stap 4: titel",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "stap4.tekst",
+  "label": "Stap 4: uitleg",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.telefoonkluis",
+  "label": "Reset-pakket: Telefoonkluis",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.notitieboek",
+  "label": "Reset-pakket: Notitieboek",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.kletspot",
+  "label": "Reset-pakket: Kletspot",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.tapout",
+  "label": "Reset-pakket: Tap out",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.hotspots",
+  "label": "Reset-pakket: Hotspots",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.werkplan",
+  "label": "Reset-pakket: Werkplan",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "pakket.ontprikkelpodcast",
+  "label": "Reset-pakket: Ontprikkelpodcast",
+  "type": "para",
+  "pages": [
+   "index",
+   "camper"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn1.wanneer",
+  "label": "Tijdlijn 1: wanneer",
+  "type": "text",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn1.tekst",
+  "label": "Tijdlijn 1: wat",
+  "type": "para",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn2.wanneer",
+  "label": "Tijdlijn 2: wanneer",
+  "type": "text",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn2.tekst",
+  "label": "Tijdlijn 2: wat",
+  "type": "para",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn3.wanneer",
+  "label": "Tijdlijn 3: wanneer",
+  "type": "text",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tijdlijn3.tekst",
+  "label": "Tijdlijn 3: wat",
+  "type": "para",
+  "pages": [
+   "index",
+   "pilot"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "hoe.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.ruis_lead",
+  "label": "Van ruis naar stilte: tekst",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.fase1",
+  "label": "Van ruis naar stilte: fase 1",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.fase2",
+  "label": "Van ruis naar stilte: fase 2",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.fase3",
+  "label": "Van ruis naar stilte: fase 3",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.weekend_lead",
+  "label": "Voorbeeldweekend: tekst",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.vrijdag",
+  "label": "Voorbeeldweekend: vrijdagavond (één activiteit per regel)",
+  "type": "list",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.zaterdag",
+  "label": "Voorbeeldweekend: zaterdag (één activiteit per regel)",
+  "type": "list",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.zondag",
+  "label": "Voorbeeldweekend: zondagochtend (één activiteit per regel)",
+  "type": "list",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.weekend_noot",
+  "label": "Voorbeeldweekend: kleine regel",
+  "type": "text",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.slot_titel",
+  "label": "Afsluiter: kop",
+  "type": "text",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "hoe.slot_tekst",
+  "label": "Afsluiter: tekst",
+  "type": "para",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Hoe het werkt",
+  "opt": false
+ },
+ {
+  "key": "camper.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "camper"
+  ],
+  "group": "De camper",
+  "opt": false
+ },
+ {
+  "key": "camper.pakket_lead",
+  "label": "Reset-pakket: zin onder de kop",
+  "type": "para",
+  "pages": [
+   "camper"
+  ],
+  "group": "De camper",
+  "opt": false
+ },
+ {
+  "key": "camper.slot_titel",
+  "label": "Afsluiter: kop",
+  "type": "text",
+  "pages": [
+   "camper"
+  ],
+  "group": "De camper",
+  "opt": false
+ },
+ {
+  "key": "camper.slot_tekst",
+  "label": "Afsluiter: tekst",
+  "type": "para",
+  "pages": [
+   "camper"
+  ],
+  "group": "De camper",
+  "opt": false
+ },
+ {
+  "key": "pilot.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.intro_titel",
+  "label": "Intro: kop",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.intro_lead",
+  "label": "Intro: eerste alinea",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.intro_tekst",
+  "label": "Intro: tweede alinea",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.krijg",
+  "label": "Wat je krijgt (één punt per regel)",
+  "type": "list",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.vragen",
+  "label": "Wat we vragen (één punt per regel)",
+  "type": "list",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.jaar_lead",
+  "label": "Zo loopt het jaar: tekst",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.kosten",
+  "label": "Kosten",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.betalen",
+  "label": "Betalen",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.contact",
+  "label": "Contact",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.slot_titel",
+  "label": "Afsluiter: kop",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.slot_tekst",
+  "label": "Afsluiter: tekst",
+  "type": "para",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "over.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.intro_titel",
+  "label": "Wie we zijn: kop",
+  "type": "text",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.intro_tekst",
+  "label": "Wie we zijn: tekst",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.namen",
+  "label": "Wie we zijn: namen en achtergrond (leeg = niet tonen)",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": true
+ },
+ {
+  "key": "over.verhaal_titel",
+  "label": "Verhaal: kop",
+  "type": "text",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.verhaal_lead",
+  "label": "Verhaal: eerste alinea",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.verhaal_tekst",
+  "label": "Verhaal: tweede alinea",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.thema1",
+  "label": "Rust: uitleg",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.thema2",
+  "label": "Ontmoeting: uitleg",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.thema3",
+  "label": "Nieuwe koers: uitleg",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.voorwie_lead",
+  "label": "Voor wie: tekst",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.voorwie",
+  "label": "Voor wie (één groep per regel)",
+  "type": "list",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.geloof1",
+  "label": "Geloof: eerste alinea",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.geloof2",
+  "label": "Geloof: tweede alinea",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.citaat",
+  "label": "Citaat",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.tracker",
+  "label": "Resettracker: tekst",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.slot_titel",
+  "label": "Afsluiter: kop",
+  "type": "text",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.slot_tekst",
+  "label": "Afsluiter: tekst",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "vragen.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "vragen"
+  ],
+  "group": "Vragen",
+  "opt": false
+ },
+ {
+  "key": "vragen.reset",
+  "label": "Vragen over de reset",
+  "type": "faq",
+  "pages": [
+   "vragen"
+  ],
+  "group": "Vragen",
+  "opt": false
+ },
+ {
+  "key": "vragen.camper",
+  "label": "Vragen over de camper",
+  "type": "faq",
+  "pages": [
+   "vragen"
+  ],
+  "group": "Vragen",
+  "opt": false
+ },
+ {
+  "key": "vragen.pilot",
+  "label": "Vragen over aanmelden en de pilot",
+  "type": "faq",
+  "pages": [
+   "vragen"
+  ],
+  "group": "Vragen",
+  "opt": false
+ },
+ {
+  "key": "boeken.lead",
+  "label": "Zin onder de paginakop",
+  "type": "para",
+  "pages": [
+   "boeken"
+  ],
+  "group": "Aanmelden",
+  "opt": false
+ }
+]

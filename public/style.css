@@ -5,7 +5,9 @@
 /* Hallmark · dropped the handwritten figcaptions, the four teaser cards, the breadcrumbs and the decorative compass drawing · the captions were mood lines, the teasers repeated the nav, and the compass was a drawing standing in for the four themes, now set in type */
 /* Hallmark · reworded the hero lead, section intros and list lines to fit the screen budget · every fact kept, privacy text verbatim */
 /* Hallmark · waive 44c · the camper photo is 736px wide, so the arch holds at 480px · keeping the camper sharp, the open paper between headline and arch is the calm the reset promises */
-/* Hallmark · dismissed 77 · the page is eight hash views in one file; the home view alone has seven sections and the counter reads the view wrappers */
+/* Hallmark · waive 78 · on boeken and privacy the h2s are form steps and legal questions under the page title · section-size heads would turn a short form and a short notice into a poster */
+/* Hallmark · waive 77 · the home closer is one sentence and one button on purpose · it is the single place the site asks, and mass would dilute the ask */
+/* Hallmark · v2 · six real pages (home, verhaal, camper, vragen, boeken, privacy) instead of eight hash views · self-hosted fonts · the pilot page folded into home */
 /* Hallmark · reworded "sta even stil", "het leven is mooi. en soms ook gewoon veel." and the numbered form heads "1wat voor reset?", "2met wie ga je?", "3wanneer?", "4wat wil je meenemen?" and "5jouw gegevens" into sentence case with the number set outside the head · 38iii named the number inside the head */
 /* Hallmark · reworded the lowercase heads to sentence case and tightened "ruimte maken, stap voor stap", "waarom een reset", "voor iedereen die even ruimte nodig heeft", "kijk even mee" and "we beginnen klein, met een pilot" into the new section heads · 54 and 67 named the labels they sat under */
 @import url("./tokens.css");
@@ -153,6 +155,20 @@ figcaption, .caption { margin-top: var(--space-sm); font-size: var(--text-sm); c
 
 .kit { columns: 2; column-gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .kit li { break-inside: avoid; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.kit--told { columns: 1; }
+.kit--told li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-lg); align-items: baseline; }
+.kit--told b { font-weight: 600; }
+.kit--told span { color: var(--color-ink-2); }
+
+/* good to know */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-2xl) 0 0; padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: var(--space-2xs) 0 0; max-width: 30ch; color: var(--color-ink-2); }
+
+/* coming soon */
+.soon { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.soon h3 { font-size: var(--text-xl); }
+.soon p { margin-top: var(--space-sm); max-width: 46ch; color: var(--color-ink-2); }
 
 /* timeline */
 .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
@@ -275,7 +291,7 @@ details > p { padding-bottom: var(--space-lg); color: var(--color-ink-2); max-wi
 .opt span:hover { border-color: var(--color-ink-2); }
 .opt input:checked + span { border-color: var(--color-ink); background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-ink); }
 .opt input:checked + span::after { content: "\2713"; position: absolute; top: var(--space-md); right: var(--space-md); font-weight: 600; color: var(--color-accent-deep); }
-.opt input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-card); }
 .opt input:disabled + span { opacity: 0.55; cursor: not-allowed; }
 .l { display: block; margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
 .field { width: 100%; min-height: 48px; margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font-size: 1rem; outline: 2px solid transparent; outline-offset: -3px; transition: background-color var(--dur-short) var(--ease-out); }
@@ -308,6 +324,12 @@ textarea.field { min-height: 120px; resize: vertical; }
 .thanks .ref { display: inline-block; margin: var(--space-lg) 0; padding: var(--space-xs) var(--space-md); border: 1px dashed var(--color-muted); border-radius: var(--radius-card); font-weight: 600; font-variant-numeric: tabular-nums; }
 .thanks p { color: var(--color-ink-2); }
 .thanks .actions { margin-top: var(--space-xl); }
+.thanks:focus { outline: none; }
+.nowrap { white-space: nowrap; }
+.thanks h3 { margin-top: var(--space-xl); font-size: var(--text-xl); }
+.next { margin: var(--space-md) 0 0; padding: 0; list-style: none; counter-reset: n; }
+.next li { counter-increment: n; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.next li::before { content: counter(n); color: var(--color-accent-deep); font-variant-numeric: tabular-nums; }
 
 /* ---------- footer: mast ---------- */
 .foot > .container { padding-block: var(--section-gap-s) var(--space-xl); row-gap: var(--space-2xl); }
@@ -338,6 +360,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 
 /* ---------- stacking under 60rem ---------- */
 @media (max-width: 60rem) {
+  .facts { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
   .g12 > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .statement p { margin-top: var(--space-xl); }
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -358,6 +381,8 @@ textarea.field { min-height: 120px; resize: vertical; }
   .duo .photo:last-child { display: none; }
 }
 @media (max-width: 40rem) {
+  .kit--told li { grid-template-columns: minmax(0, 1fr); }
+  .kit--told span { margin-top: var(--space-2xs); }
   .stages { grid-template-columns: minmax(0, 1fr); }
   .stages li:nth-child(3) .photo { aspect-ratio: 4 / 5; }
   .row, .themes { grid-template-columns: minmax(0, 1fr); }

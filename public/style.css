@@ -298,3 +298,63 @@ input,select,textarea{font-size:16px}
 @media(max-width:640px){.wrap{padding-left:20px;padding-right:20px}.heroTxt{padding-left:20px;padding-right:20px}section.s{padding:56px 0}.finalcta{padding:64px 0}}
 @media(min-width:1700px){:root{--w:1240px}body{font-size:18px}}
 @supports(padding:max(0px)){.nav .wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
+
+
+/* ===== Redesign december 2026: warm, licht, rustig ===== */
+body{font-size:18px;line-height:1.75}
+section.s{padding:104px 0}
+@media(max-width:640px){section.s{padding:68px 0}body{font-size:17px}}
+.label{color:var(--golddark)}
+.btn{padding:16px 30px}
+.btn.ghost{color:var(--brown);border-color:var(--brown)}.btn.ghost:hover{background:rgba(42,33,24,.07)}
+.finalcta .btn.ghost,.dark .btn.ghost,.phead .btn.ghost{color:var(--butter);border-color:var(--butter)}
+
+/* hero: licht, met boogvormige foto en stempel */
+.hero{background:var(--sand);color:var(--brown)}
+.hero .heroGrid{max-width:var(--w);margin:0 auto;padding:72px 24px 96px;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.heroTxt{padding:0;align-self:center}
+.hero .hand{color:var(--golddark);font-size:23px}
+.hero h1{color:var(--heath);font-size:clamp(50px,7.6vw,96px);max-width:8ch;line-height:.98}
+.hero p.lead{color:var(--brown)}
+.micro{color:var(--soft)}
+.heroArt{position:relative;justify-self:end;width:100%;max-width:470px}
+.hero .heroPh{min-height:0;aspect-ratio:3/4;border-radius:999px 999px 32px 32px;box-shadow:0 30px 60px -30px rgba(42,33,24,.55)}
+.heroPh::before{display:none}
+.heroPh img{object-position:46% 64%;border-radius:0}
+.stamp{position:absolute;right:-26px;top:120px;width:132px;height:132px;border-radius:50%;background:var(--gold);color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;transform:rotate(-9deg);box-shadow:0 14px 30px -12px rgba(42,33,24,.5);border:3px solid var(--sand);transition:transform .25s}
+.stamp:hover{transform:rotate(-3deg) scale(1.04)}
+.stamp span{font-family:'Gochi Hand',cursive;text-transform:uppercase;font-size:20px;line-height:1}
+.stamp b{font-family:Fraunces,serif;font-weight:900;text-transform:lowercase;font-size:21px;line-height:1.05;margin-top:4px}
+@media(max-width:860px){
+.hero .heroGrid{grid-template-columns:1fr;padding:36px 24px 64px;gap:36px}
+.heroArt{order:-1;justify-self:center;max-width:380px}
+.hero .heroPh{aspect-ratio:4/5;min-height:0}
+.stamp{right:-8px;top:70px;width:104px;height:104px}
+.stamp span{font-size:16px}.stamp b{font-size:17px}
+.hero h1{max-width:none}
+}
+
+/* paginakoppen licht */
+.phead{background:var(--paper);color:var(--brown);border-bottom:1px solid var(--line);padding:72px 0 76px}
+.phead h1{color:var(--heath)}
+.phead .label{color:var(--golddark)}
+.crumb a{color:var(--golddark)}.crumb a:hover{color:var(--brown)}
+
+/* beelden als bogen */
+.trio .tr .ph{border-radius:999px 999px 28px 28px;aspect-ratio:3/4.4}
+.trio .tr:nth-child(2) .ph{border-radius:28px 28px 999px 999px}
+.ph{border-radius:28px}
+.card,.tcard,.day{border-radius:28px}
+.tcard{background:var(--paper)}
+
+/* ritme-band */
+.s3{background:var(--heath);color:var(--sand);padding:84px 0}
+.ritme ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.ritme li{border-top:2px solid var(--gold);padding-top:22px}
+.ritme b{display:block;font-family:Fraunces,serif;font-weight:900;text-transform:lowercase;font-size:clamp(34px,4.6vw,52px);line-height:1;color:var(--butter);margin-bottom:12px}
+.ritme span{font-size:17px;color:var(--sand);display:block;max-width:20em}
+@media(max-width:760px){.ritme ul{grid-template-columns:1fr;gap:30px}.s3{padding:60px 0}}
+
+/* afsluiter zachter */
+.finalcta{padding:112px 0}
+.finalcta h2{max-width:12ch}

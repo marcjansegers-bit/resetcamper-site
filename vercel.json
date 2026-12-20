@@ -44,6 +44,11 @@
       ],
       "destination": "https://beheer-resetcamper.vercel.app",
       "permanent": false
+    },
+    {
+      "source": "/verhaal",
+      "destination": "/over-ons",
+      "permanent": true
     }
   ],
   "headers": [

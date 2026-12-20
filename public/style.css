@@ -7,7 +7,7 @@
 /* Hallmark · waive 44c · the camper photo is 736px wide, so the arch holds at 480px · keeping the camper sharp, the open paper between headline and arch is the calm the reset promises */
 /* Hallmark · waive 78 · on boeken and privacy the h2s are form steps and legal questions under the page title · section-size heads would turn a short form and a short notice into a poster */
 /* Hallmark · waive 77 · the home closer is one sentence and one button on purpose · it is the single place the site asks, and mass would dilute the ask */
-/* Hallmark · v2 · six real pages (home, verhaal, camper, vragen, boeken, privacy) instead of eight hash views · self-hosted fonts · the pilot page folded into home */
+/* Hallmark · v3 · menu follows the visitor: hoe het werkt, camper, pilot 2027, over ons, vragen · the pilot named on every page and on the button */
 /* Hallmark · reworded "sta even stil", "het leven is mooi. en soms ook gewoon veel." and the numbered form heads "1wat voor reset?", "2met wie ga je?", "3wanneer?", "4wat wil je meenemen?" and "5jouw gegevens" into sentence case with the number set outside the head · 38iii named the number inside the head */
 /* Hallmark · reworded the lowercase heads to sentence case and tightened "ruimte maken, stap voor stap", "waarom een reset", "voor iedereen die even ruimte nodig heeft", "kijk even mee" and "we beginnen klein, met een pilot" into the new section heads · 54 and 67 named the labels they sat under */
 @import url("./tokens.css");
@@ -251,6 +251,13 @@ figcaption, .caption { margin-top: var(--space-sm); font-size: var(--text-sm); c
 .steps li::before { content: counter(s); display: block; font: 300 var(--text-3xl)/1 var(--font-display); color: var(--color-accent); }
 .steps h3 { margin-top: var(--space-md); }
 .steps p { margin-top: var(--space-xs); color: var(--color-night-muted); max-width: 32ch; }
+.steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.steps--light li { border-top-color: var(--color-rule); }
+.steps--light li::before { color: var(--color-accent-deep); }
+.steps--light p { color: var(--color-ink-2); }
+.steps + .actions { margin-top: var(--space-2xl); }
+.mission--pair .text, .mission--pair .list { grid-column: span 6; }
+.mission--pair ul { margin-top: var(--space-lg); }
 .steps-wrap .status { margin-top: var(--space-2xl); border-color: var(--color-night-muted); color: var(--color-night-ink); }
 
 /* vragen + privacy */
@@ -360,6 +367,8 @@ textarea.field { min-height: 120px; resize: vertical; }
 
 /* ---------- stacking under 60rem ---------- */
 @media (max-width: 60rem) {
+  .steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mission--pair .text, .mission--pair .list { grid-column: 1 / -1; }
   .facts { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
   .g12 > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .statement p { margin-top: var(--space-xl); }
@@ -381,6 +390,7 @@ textarea.field { min-height: 120px; resize: vertical; }
   .duo .photo:last-child { display: none; }
 }
 @media (max-width: 40rem) {
+  .steps--4 { grid-template-columns: minmax(0, 1fr); }
   .kit--told li { grid-template-columns: minmax(0, 1fr); }
   .kit--told span { margin-top: var(--space-2xs); }
   .stages { grid-template-columns: minmax(0, 1fr); }

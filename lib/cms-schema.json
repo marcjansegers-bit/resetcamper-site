@@ -929,5 +929,39 @@
   ],
   "group": "Aanmelden",
   "opt": false
+ },
+ {
+  "key": "nieuws.titel",
+  "label": "Hou me op de hoogte: kop",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "nieuws.tekst",
+  "label": "Hou me op de hoogte: tekst",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
  }
 ]

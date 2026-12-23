@@ -59,7 +59,8 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .card:hover{background:var(--color-paper-2)}
 .card .n{font:400 var(--text-lg)/1.25 var(--font-display)}.card .m{font-size:var(--text-sm);color:var(--color-muted)}
 .pill{display:inline-block;padding:2px var(--space-sm);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;background:var(--color-paper-3);color:var(--color-ink);white-space:nowrap}
-.pill.nieuw{background:var(--color-accent)}.pill.in_gesprek{background:var(--color-accent-2)}.pill.bevestigd{background:var(--color-heath);color:var(--color-heath-ink)}.pill.afgerond{background:var(--color-rule)}.pill.geannuleerd{background:transparent;box-shadow:inset 0 0 0 1px var(--color-muted);color:var(--color-muted)}
+.pill.nieuw{background:var(--color-accent)}.pill.nieuws{background:transparent;box-shadow:inset 0 0 0 1px var(--color-heath);color:var(--color-heath)}.pill.bron{background:var(--color-paper-2);color:var(--color-ink-2)}.tags{display:flex;gap:var(--space-2xs);flex-wrap:wrap;justify-content:flex-end;align-items:start}
+.chkrow{display:flex;gap:var(--space-sm);align-items:flex-start;margin-top:var(--space-md);font-size:.9375rem;cursor:pointer}.chkrow input{width:20px;height:20px;min-height:0;flex-shrink:0;margin-top:2px;accent-color:var(--color-ink)}.pill.in_gesprek{background:var(--color-accent-2)}.pill.bevestigd{background:var(--color-heath);color:var(--color-heath-ink)}.pill.afgerond{background:var(--color-rule)}.pill.geannuleerd{background:transparent;box-shadow:inset 0 0 0 1px var(--color-muted);color:var(--color-muted)}
 .empty{text-align:center;color:var(--color-muted);padding:var(--space-2xl) var(--space-sm)}
 .panel{position:fixed;inset:0;z-index:30;display:none}
 .panel.open{display:block}
@@ -126,7 +127,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
   <div class="stats" id="stats"></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-t="boekingen" aria-selected="true">Aanmeldingen</button>
-    <button role="tab" data-t="klanten" aria-selected="false">Klanten</button>
+    <button role="tab" data-t="klanten" aria-selected="false">Contacten</button>
     <button role="tab" data-t="kalender" aria-selected="false">Kalender</button>
     <button role="tab" data-t="website" aria-selected="false">Websiteteksten</button>
   </div>
@@ -135,7 +136,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
     <div class="list" id="blist"></div>
   </section>
   <section id="t-klanten" hidden>
-    <div class="bar"><input id="qk" type="search" placeholder="Zoek klant" aria-label="Zoeken"></div>
+    <div class="bar"><input id="qk" type="search" placeholder="Zoek op naam, e-mail of telefoon" aria-label="Zoeken"><select id="fk" aria-label="Soort contact"><option value="">Alle contacten</option><option value="aanmelding">Aangemeld voor de pilot</option><option value="nieuws">Wil nieuws ontvangen</option><option value="interesselijst">Alleen op de nieuwslijst</option><option value="handmatig">Zelf toegevoegd</option></select><button class="btn dark" id="k-add" type="button">Contact toevoegen</button><a class="btn ghost" href="/api/admin/export-contacts" download>Export (CSV)</a><a class="btn ghost" href="/api/admin/export-contacts?nieuws=1" download>E-mails voor nieuws (CSV)</a></div>
     <div class="list" id="klist"></div>
   </section>
   <section id="t-website" hidden><div id="cms"><p class="empty">Teksten laden...</p></div></section>
@@ -158,11 +159,15 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3200)}
 function api(a,body){
   var o=body?{method:'POST',headers:{'Content-Type':'application/json','x-rc':'1'},body:JSON.stringify(body),credentials:'same-origin'}:{credentials:'same-origin'};
-  return fetch('/api/admin/'+a,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||'Er ging iets mis');e.status=r.status;throw e}return j})});
+  return fetch('/api/admin/'+a,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||'Er ging iets mis');e.status=r.status;e.id=j.id;throw e}return j})});
 }
 function fmtD(s){if(!s)return'';var p=s.split('-');return p[2]+'-'+p[1]+'-'+p[0]}
 function fmtT(s){try{return new Date(s).toLocaleString('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s}}
-function cust(id){return D.customers.filter(function(c){return c.id===id})[0]||{naam:'(onbekend)',email:''}}
+function cust(id){var c=D.customers.filter(function(c){return c.id===id})[0]||{naam:'(onbekend)',email:''};return c}
+function cname(c){return c.naam||c.email}
+var BRON={aanmelding:'Aangemeld via de website',interesselijst:'Ingeschreven voor nieuws',handmatig:'Zelf toegevoegd'};
+function nB(c){return D.bookings.filter(function(b){return b.customerId===c.id}).length}
+function tags(c){var t='';if(c.nieuwsbrief)t+='<span class="pill nieuws">Wil nieuws</span>';if(c.bron==='interesselijst'&&!nB(c))t+='<span class="pill bron">Nieuwslijst</span>';if(c.bron==='handmatig')t+='<span class="pill bron">Zelf toegevoegd</span>';return t}
 function nm(id){var u=D.users.filter(function(x){return x.id===id})[0];return u?u.naam.split(' ')[0]:''}
 function when(b){return b.startdatum?fmtD(b.startdatum)+' t/m '+fmtD(b.einddatum):(b.periode||'Nog niet bekend')+(b.flexibel?' (flexibel)':'')}
 
@@ -192,7 +197,7 @@ function load(){
 function render(){
   $('notice').innerHTML=D.mail?'':'<div class="note"><strong>Bevestigingsmails staan nog uit.</strong> Aanvragen worden wel opgeslagen. Voeg in Vercel SMTP_USER en SMTP_PASS toe om automatische mails te versturen.</div>';
   var c={};Object.keys(ST).forEach(function(k){c[k]=0});D.bookings.forEach(function(b){c[b.status]=(c[b.status]||0)+1});
-  $('stats').innerHTML=[['nieuw','Nieuwe aanmeldingen'],['in_gesprek','In gesprek'],['bevestigd','Bevestigd']].map(function(x){return '<button class="stat" data-s="'+x[0]+'"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></button>'}).join('')+'<button class="stat" data-s=""><b>'+D.customers.length+'</b><span>Klanten</span></button>';
+  $('stats').innerHTML=[['nieuw','Nieuwe aanmeldingen'],['in_gesprek','In gesprek'],['bevestigd','Bevestigd']].map(function(x){return '<button class="stat" data-s="'+x[0]+'"><b>'+c[x[0]]+'</b><span>'+x[1]+'</span></button>'}).join('')+'<button class="stat" data-s=""><b>'+D.customers.length+'</b><span>Contacten</span></button>';
   [].forEach.call($('stats').children,function(b,i){b.addEventListener('click',function(){if(i<3){tab('boekingen');$('fs').value=b.dataset.s;renderB()}else tab('klanten')})});
   var fs=$('fs'),cur=fs.value;fs.innerHTML='<option value="">Alle statussen</option>'+Object.keys(ST).map(function(k){return '<option value="'+k+'">'+ST[k]+'</option>'}).join('');fs.value=cur;
   var fw=$('fw'),cw=fw.value;fw.innerHTML='<option value="">Iedereen</option>'+D.users.map(function(u){return '<option value="'+esc(u.id)+'">'+esc(u.naam)+'</option>'}).join('')+'<option value="-">Niet toegewezen</option>';fw.value=cw;
@@ -249,31 +254,51 @@ function openB(ref){
 
 /* ---------- klanten ---------- */
 function renderK(){
-  var q=$('qk').value.trim().toLowerCase();
-  var rows=D.customers.slice().sort(function(a,b){return a.naam.localeCompare(b.naam)}).filter(function(c){return !q||(c.naam+' '+c.email+' '+c.tel).toLowerCase().indexOf(q)>-1});
-  $('klist').innerHTML=rows.length?rows.map(function(c){var n=D.bookings.filter(function(b){return b.customerId===c.id}).length;
-    return '<button class="card" data-id="'+esc(c.id)+'"><div><div class="n">'+esc(c.naam)+'</div><div class="m">'+esc(c.email)+(c.tel?' · '+esc(c.tel):'')+'</div></div><div class="m">'+n+' '+(n===1?'aanvraag':'aanvragen')+'</div></button>'}).join(''):'<div class="empty">Nog geen klanten.</div>';
+  var q=$('qk').value.trim().toLowerCase(),f=$('fk').value;
+  var rows=D.customers.slice().sort(function(a,b){return cname(a).localeCompare(cname(b))}).filter(function(c){
+    if(f==='aanmelding'&&!nB(c))return false;if(f==='nieuws'&&!c.nieuwsbrief)return false;if(f==='interesselijst'&&(c.bron!=='interesselijst'||nB(c)))return false;if(f==='handmatig'&&c.bron!=='handmatig')return false;
+    return !q||((c.naam||'')+' '+c.email+' '+(c.tel||'')).toLowerCase().indexOf(q)>-1});
+  $('klist').innerHTML=rows.length?rows.map(function(c){var n=nB(c);
+    return '<button class="card" data-id="'+esc(c.id)+'"><div><div class="n">'+esc(cname(c))+'</div><div class="m">'+(c.naam?esc(c.email):'')+(c.tel?(c.naam?' · ':'')+esc(c.tel):'')+(c.naam||c.tel?' · ':'')+n+' '+(n===1?'aanmelding':'aanmeldingen')+'</div></div><div class="tags">'+tags(c)+'</div></button>'}).join(''):'<div class="empty">'+(D.customers.length?'Geen contacten gevonden.':'Nog geen contacten. Ze verschijnen hier als iemand zich aanmeldt of inschrijft, of als je zelf een contact toevoegt.')+'</div>';
   [].forEach.call($('klist').children,function(el){if(el.dataset.id)el.addEventListener('click',function(){openK(el.dataset.id)})});
 }
+$('fk').addEventListener('input',renderK);
 $('qk').addEventListener('input',renderK);
 function openK(id){
   var c=D.customers.filter(function(x){return x.id===id})[0];if(!c)return;
   var bs=D.bookings.filter(function(b){return b.customerId===id}).sort(function(a,b){return b.createdAt.localeCompare(a.createdAt)});
-  openP('<button class="btn ghost" data-close>Sluiten</button><h2>'+esc(c.naam)+'</h2>'+
-   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Sinds</dt><dd>'+fmtT(c.createdAt)+'</dd><dt>Toestemming</dt><dd>'+(c.toestemmingOp?fmtT(c.toestemmingOp):'-')+'</dd></dl>'+
+  openP('<button class="btn ghost" data-close>Sluiten</button><h2>'+esc(cname(c))+'</h2><div class="tags" style="justify-content:flex-start">'+tags(c)+'</div>'+
+   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Sinds</dt><dd>'+fmtT(c.createdAt)+'</dd><dt>Bron</dt><dd>'+esc(BRON[c.bron]||BRON.aanmelding)+(c.toegevoegdDoor?' door '+esc(c.toegevoegdDoor):'')+'</dd><dt>Toestemming aanvraag</dt><dd>'+(c.toestemmingOp?fmtT(c.toestemmingOp):'-')+'</dd><dt>Nieuws</dt><dd>'+(c.nieuwsbrief?'Ja, sinds '+fmtT(c.nieuwsbriefOp)+(c.nieuwsbriefBron?' ('+esc(c.nieuwsbriefBron)+')':''):(c.nieuwsbriefUit?'Afgemeld op '+fmtT(c.nieuwsbriefUit):'Nee'))+'</dd></dl>'+
    '<label for="k-n">Naam</label><input id="k-n" value="'+esc(c.naam)+'"><label for="k-t">Telefoon</label><input id="k-t" value="'+esc(c.tel)+'" inputmode="tel">'+
+   '<label class="chkrow"><input type="checkbox" id="k-nb"'+(c.nieuwsbrief?' checked':'')+'> <span>Wil nieuws ontvangen. Zet dit alleen aan als deze persoon daar toestemming voor heeft gegeven.</span></label>'+
    '<label for="k-o">Notities (alleen voor jullie)</label><textarea id="k-o">'+esc(c.notities)+'</textarea>'+(c.notitiesDoor?'<div style="font-size:var(--text-xs);color:var(--color-muted)">Laatst bijgewerkt door '+esc(c.notitiesDoor)+'</div>':'')+
    '<div class="err" id="k-err" role="alert"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn dark" id="k-save">Opslaan</button></div>'+
-   '<h3 class="sub">Aanmeldingen</h3><div class="list">'+bs.map(function(b){return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(b.duur)+'</div><div class="m">'+esc(when(b))+' · '+esc(b.ref)+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span></div></button>'}).join('')+'</div>'+
-   '<div class="note" style="margin-top:var(--space-xl)"><strong>Gegevens verwijderen (AVG).</strong> Wil deze persoon dat zijn of haar gegevens weg zijn? Dit verwijdert de klant en alle aanvragen. Het kan niet ongedaan worden gemaakt.<div style="margin-top:var(--space-sm)"><button class="btn red" id="k-del">Klant en aanvragen verwijderen</button></div></div>');
+   '<h3 class="sub">Aanmeldingen</h3><div class="list">'+(bs.length?'':'<p class="m" style="color:var(--color-muted)">Nog geen aanmeldingen.</p>')+bs.map(function(b){return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(b.duur)+'</div><div class="m">'+esc(when(b))+' · '+esc(b.ref)+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span></div></button>'}).join('')+'</div>'+
+   '<div class="note" style="margin-top:var(--space-xl)"><strong>Gegevens verwijderen (AVG).</strong> Wil deze persoon dat de gegevens weg zijn? Dit verwijdert het contact en alle aanmeldingen. Het kan niet ongedaan worden gemaakt.<div style="margin-top:var(--space-sm)"><button class="btn red" id="k-del">Contact en aanmeldingen verwijderen</button></div></div>');
   [].forEach.call($('sheet').querySelectorAll('.card[data-ref]'),function(el){el.addEventListener('click',function(){openB(el.dataset.ref)})});
-  $('k-save').addEventListener('click',function(){api('customer',{id:id,naam:$('k-n').value,tel:$('k-t').value,notities:$('k-o').value}).then(function(r){var i=D.customers.findIndex(function(x){return x.id===id});D.customers[i]=r.customer;render();toast('Opgeslagen')}).catch(function(e){$('k-err').textContent=e.message})});
+  $('k-save').addEventListener('click',function(){api('customer',{id:id,naam:$('k-n').value,tel:$('k-t').value,notities:$('k-o').value,nieuwsbrief:$('k-nb').checked}).then(function(r){var i=D.customers.findIndex(function(x){return x.id===id});D.customers[i]=r.customer;render();toast('Opgeslagen');openK(id)}).catch(function(e){$('k-err').textContent=e.message})});
   $('k-del').addEventListener('click',function(){
     var t=prompt('Typ VERWIJDER om '+c.naam+' en alle aanvragen definitief te verwijderen.');
     if(t!=='VERWIJDER')return;
     api('delete',{customerId:id,bevestig:'VERWIJDER'}).then(function(r){closeP();toast('Verwijderd ('+r.verwijderd+' aanvragen)');load()}).catch(function(e){$('k-err').textContent=e.message});
   });
 }
+
+function addK(){
+  openP('<button class="btn ghost" data-close>Sluiten</button><h2>Contact toevoegen</h2><p style="color:var(--color-muted);margin:0">Voor iemand die je zelf hebt gesproken of gemaild.</p>'+
+   '<label for="a-n">Naam</label><input id="a-n" autocomplete="off"><label for="a-e">E-mail</label><input id="a-e" type="email" autocomplete="off"><label for="a-t">Telefoon (niet verplicht)</label><input id="a-t" inputmode="tel" autocomplete="off">'+
+   '<label for="a-o">Notities (alleen voor jullie)</label><textarea id="a-o" placeholder="Bijvoorbeeld: gesproken op de markt, wil graag in de zomer."></textarea>'+
+   '<label class="chkrow"><input type="checkbox" id="a-nb"> <span>Wil nieuws ontvangen. Zet dit alleen aan als deze persoon daar toestemming voor heeft gegeven.</span></label>'+
+   '<div class="err" id="a-err" role="alert"></div><div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="a-save">Opslaan</button></div>');
+  $('a-n').focus();
+  $('a-save').addEventListener('click',function(){
+    var bt=$('a-save');bt.disabled=true;$('a-err').textContent='';
+    api('contact-add',{naam:$('a-n').value,email:$('a-e').value,tel:$('a-t').value,notities:$('a-o').value,nieuwsbrief:$('a-nb').checked})
+     .then(function(r){D.customers.push(r.customer);render();toast('Contact toegevoegd');openK(r.customer.id)})
+     .catch(function(e){$('a-err').textContent=e.message;bt.disabled=false;if(e.status===409&&e.id){$('a-err').insertAdjacentHTML('beforeend',' <button type="button" class="reset" id="a-open" style="background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit">Open dit contact</button>');$('a-open').addEventListener('click',function(){openK(e.id)})}});
+  });
+}
+$('k-add').addEventListener('click',addK);
 
 /* ---------- kalender ---------- */
 var MN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];

@@ -7,6 +7,7 @@
 /* Hallmark · waive 44c · the camper photo is 736px wide, so the arch holds at 480px · keeping the camper sharp, the open paper between headline and arch is the calm the reset promises */
 /* Hallmark · waive 78 · on boeken and privacy the h2s are form steps and legal questions under the page title · section-size heads would turn a short form and a short notice into a poster */
 /* Hallmark · waive 77 · the home closer is one sentence and one button on purpose · it is the single place the site asks, and mass would dilute the ask */
+/* Hallmark · waive 85 · the main content still ends on the pilot sign-up close; the news sign-up lives in the footer · the pilot is months away, so visitors not ready to sign up get a quieter way to stay in touch */
 /* Hallmark · v3 · menu follows the visitor: hoe het werkt, camper, pilot 2027, over ons, vragen · the pilot named on every page and on the button */
 /* Hallmark · reworded "sta even stil", "het leven is mooi. en soms ook gewoon veel." and the numbered form heads "1wat voor reset?", "2met wie ga je?", "3wanneer?", "4wat wil je meenemen?" and "5jouw gegevens" into sentence case with the number set outside the head · 38iii named the number inside the head */
 /* Hallmark · reworded the lowercase heads to sentence case and tightened "ruimte maken, stap voor stap", "waarom een reset", "voor iedereen die even ruimte nodig heeft", "kijk even mee" and "we beginnen klein, met een pilot" into the new section heads · 54 and 67 named the labels they sat under */
@@ -352,6 +353,20 @@ textarea.field { min-height: 120px; resize: vertical; }
 .foot a { text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
 .foot a:hover { color: var(--color-accent); }
 .foot a:active { color: var(--color-accent-2); }
+.foot .signup { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-dark); }
+.foot .signup-text { grid-column: 1 / span 5; }
+.foot .signup h2 { font: 300 var(--text-2xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-night-ink); }
+.foot .signup-text p { margin-top: var(--space-sm); max-width: 40ch; color: var(--color-night-muted); }
+.foot .signup-f { grid-column: 7 / span 6; }
+.foot .signup-row { display: flex; gap: var(--space-sm); }
+.foot .signup-row .field { flex: 1; margin: 0; background: transparent; color: var(--color-night-ink); border-color: var(--color-night-muted); }
+.foot .signup-row .field::placeholder { color: var(--color-night-muted); }
+.foot .signup-row .field:hover { background: color-mix(in oklab, var(--color-night-ink) 6%, transparent); }
+.foot .signup .chk { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-night-muted); }
+.foot .signup .chk input { accent-color: var(--color-accent); }
+.foot .signup .chk a { text-decoration: underline; }
+.foot .signup-msg { min-height: 1.5em; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-accent-2); }
+.foot .signup [aria-invalid="true"] { border-color: var(--color-accent); }
 .foot .fine { grid-column: 1 / -1; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-dark); font-size: var(--text-sm); color: var(--color-night-muted); }
 .foot .fine a { text-decoration: underline; }
 
@@ -368,6 +383,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 
 /* ---------- stacking under 60rem ---------- */
 @media (max-width: 60rem) {
+  .foot .signup-text, .foot .signup-f { grid-column: 1 / -1; }
   .steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mission--pair .text, .mission--pair .list { grid-column: 1 / -1; }
   .facts { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
@@ -392,6 +408,7 @@ textarea.field { min-height: 120px; resize: vertical; }
   .duo .photo:last-child { display: none; }
 }
 @media (max-width: 40rem) {
+  .foot .signup-row { flex-direction: column; }
   .steps--4 { grid-template-columns: minmax(0, 1fr); }
   .kit--told li { grid-template-columns: minmax(0, 1fr); }
   .kit--told span { margin-top: var(--space-2xs); }

@@ -95,7 +95,16 @@
 <div class="mast"><span class="logo" role="img" aria-label="De Resetcamper"></span><p>Rust, ontmoeting en een nieuwe koers.</p></div>
 <nav aria-label="De site"><h2>De site</h2><ul><li><a href="/hoe-het-werkt">Hoe het werkt</a></li><li><a href="/camper">De camper</a></li><li><a href="/pilot">Pilot 2027</a></li><li><a href="/over-ons">Over ons</a></li><li><a href="/vragen">Vragen</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
 <div class="contact"><h2>Contact</h2><ul><li><a href="/boeken">Doe mee met de pilot</a></li><li><a href="mailto:Resetcamper@gmail.com">Resetcamper@gmail.com</a></li></ul></div>
-<p class="fine">Je gegevens gebruiken we alleen om contact met je op te nemen over je aanvraag. <a href="/privacy">Privacy</a></p>
+<div class="signup" id="nieuws">
+<div class="signup-text"><h2 data-cms="nieuws.titel">Hou me op de hoogte</h2><p data-cms="nieuws.tekst">Af en toe nieuws over de pilot en de zomer van 2027. Geen spam, en afmelden kan altijd.</p></div>
+<form class="signup-f" id="signup" novalidate>
+<div class="signup-row"><label class="visually-hidden" for="s-email">E-mailadres</label><input class="field" type="email" id="s-email" name="email" autocomplete="email" placeholder="Je e-mailadres" required aria-describedby="s-msg"><button class="btn" type="submit">Inschrijven</button></div>
+<label class="chk"><input type="checkbox" id="s-ok" name="akkoord" required aria-describedby="s-msg"> <span>Ik wil nieuws ontvangen van De Resetcamper. <a href="/privacy">Privacy</a></span></label>
+<div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" id="s-web" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="signup-msg" id="s-msg" role="status"></p>
+</form>
+</div>
+<p class="fine">Je gegevens gebruiken we alleen voor je aanvraag en, als je dat wilt, voor ons nieuws. <a href="/privacy">Privacy</a></p>
 </div></footer>
 <script src="/site.js" defer></script>
 </body>

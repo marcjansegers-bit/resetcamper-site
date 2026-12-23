@@ -963,5 +963,90 @@
   ],
   "group": "Op meerdere pagina’s",
   "opt": false
+ },
+ {
+  "key": "foto.camper-meer",
+  "label": "Camper aan het meer",
+  "type": "photo",
+  "pages": [
+   "camper",
+   "index",
+   "pilot"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.camper-binnen",
+  "label": "Uitzicht vanuit de camper",
+  "type": "photo",
+  "pages": [
+   "camper",
+   "index"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.drukte",
+  "label": "De drukte (mensen in beweging)",
+  "type": "photo",
+  "pages": [
+   "hoe-het-werkt",
+   "over-ons"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.weg-op",
+  "label": "De weg op",
+  "type": "photo",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.stilte",
+  "label": "De stilte (kaars en schrift)",
+  "type": "photo",
+  "pages": [
+   "hoe-het-werkt"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.schrift",
+  "label": "Schrift met koffie",
+  "type": "photo",
+  "pages": [
+   "camper",
+   "over-ons"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.pad-huis",
+  "label": "Pad naar een huis",
+  "type": "photo",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Foto’s",
+  "opt": false
+ },
+ {
+  "key": "foto.schaak",
+  "label": "Schaakstukken bij een lamp",
+  "type": "photo",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Foto’s",
+  "opt": false
  }
 ]

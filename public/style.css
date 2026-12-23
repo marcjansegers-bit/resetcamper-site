@@ -158,6 +158,7 @@ figcaption, .caption { margin-top: var(--space-sm); font-size: var(--text-sm); c
 .kit { columns: 2; column-gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .kit li { break-inside: avoid; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .kit--told { columns: 1; }
+.lost { max-width: 52rem; margin-top: 0; }
 .kit--told li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-lg); align-items: baseline; }
 .kit--told b { font-weight: 600; }
 .kit--told span { color: var(--color-ink-2); }

@@ -102,6 +102,8 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .qa{display:grid;gap:var(--space-xs);padding:var(--space-sm) 0 var(--space-sm) var(--space-md);border-left:2px solid var(--color-rule);margin-bottom:var(--space-sm)}
 .qa .row{display:flex;gap:var(--space-xs);justify-content:flex-end}
 .qa .row button,.addq{background:none;border:0;padding:0;font-size:var(--text-sm);color:var(--color-ink-2);text-decoration:underline;cursor:pointer}
+.ph{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--space-lg);align-items:start}.ph img{width:180px;height:225px;object-fit:cover;border-radius:var(--radius-card);background:var(--color-paper-2)}.ph label{margin-top:var(--space-md)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:560px){.ph{grid-template-columns:1fr}.ph img{width:100%;height:auto;aspect-ratio:4/5}}
 .savebar{position:sticky;bottom:0;display:flex;gap:var(--space-sm);align-items:center;justify-content:space-between;flex-wrap:wrap;padding:var(--space-md) 0;margin-top:var(--space-lg);background:var(--color-paper);border-top:1px solid var(--color-ink)}
 .savebar span{font-size:var(--text-sm);color:var(--color-muted)}
 @media(max-width:860px){.cms{grid-template-columns:1fr}.cms-nav{position:static;grid-template-columns:repeat(2,1fr);column-gap:var(--space-md)}}
@@ -323,7 +325,7 @@ cm=new Date(2027,2,1);if(new Date()>cm)cm=new Date();
 /* ---------- websiteteksten ---------- */
 var SITE='https://resetcamper.vercel.app';
 var C=null,curG='Home',dirty={};
-var GROUPS=[['Home','/'],['Hoe het werkt','/hoe-het-werkt'],['De camper','/camper'],['Pilot 2027','/pilot'],['Over ons','/over-ons'],['Vragen','/vragen'],['Aanmelden','/boeken'],['Op meerdere pagina\u2019s','']];
+var GROUPS=[['Home','/'],['Hoe het werkt','/hoe-het-werkt'],['De camper','/camper'],['Pilot 2027','/pilot'],['Over ons','/over-ons'],['Vragen','/vragen'],['Aanmelden','/boeken'],['Foto\u2019s',''],['Op meerdere pagina\u2019s','']];
 var PN={index:'Home','hoe-het-werkt':'Hoe het werkt',camper:'De camper',pilot:'Pilot 2027','over-ons':'Over ons',vragen:'Vragen',boeken:'Aanmelden'};
 function clone(v){return JSON.parse(JSON.stringify(v==null?'':v))}
 function cval(k){return k in dirty?dirty[k]:(k in C.values?C.values[k]:C.defaults[k])}
@@ -333,15 +335,21 @@ function unsaved(){return Object.keys(dirty).filter(function(k){return !same(dir
 function loadCms(){return api('content').then(function(r){C=r;dirty={};renderCms()}).catch(function(e){if(e.status===401)showLogin();else $('cms').innerHTML='<p class="err">'+esc(e.message)+'</p>'})}
 function fieldHtml(f){
   var v=cval(f.key),id='f-'+f.key.replace(/\./g,'-'),h='';
-  var lab='<label for="'+id+'"><span>'+esc(f.label)+'</span>'+(changed(f.key)?'<span><span class="chg">Aangepast</span> \u00a0<button type="button" class="reset" data-reset="'+esc(f.key)+'">Standaardtekst terug</button></span>':'')+'</label>';
+  var lab='<label for="'+id+'"><span>'+esc(f.label)+'</span>'+(changed(f.key)?'<span><span class="chg">Aangepast</span> \u00a0<button type="button" class="reset" data-reset="'+esc(f.key)+'">'+(f.type==='photo'?'Standaardfoto terug':'Standaardtekst terug')+'</button></span>':'')+'</label>';
   if(f.type==='text')h='<input id="'+id+'" data-k="'+esc(f.key)+'" value="'+esc(v)+'">';
   else if(f.type==='para')h='<textarea class="short" id="'+id+'" data-k="'+esc(f.key)+'">'+esc(v)+'</textarea>';
   else if(f.type==='list')h='<textarea id="'+id+'" data-k="'+esc(f.key)+'" data-list="1">'+esc((v||[]).join('\n'))+'</textarea><div class="hint">E\u00e9n punt per regel.</div>';
+  else if(f.type==='photo'){
+    var aid=id+'-alt';
+    h='<div class="ph"><img src="'+esc(v.src)+'" alt="" width="'+esc(v.w)+'" height="'+esc(v.h)+'"><div><button type="button" class="btn ghost" data-pick="'+esc(f.key)+'">Andere foto kiezen</button><input type="file" accept="image/*" class="vh" data-file="'+esc(f.key)+'" tabindex="-1" aria-hidden="true">'+
+      '<label for="'+aid+'">Wat staat er op de foto?</label><input id="'+aid+'" data-alt="'+esc(f.key)+'" value="'+esc(v.alt)+'" placeholder="Bijvoorbeeld: Thirze en Marc-Jan bij de camper"><div class="hint">Deze beschrijving lezen schermlezers en Google voor.</div></div></div>';
+    lab=lab.replace('<label for="'+id+'">','<label>');
+  }
   else if(f.type==='faq'){
     h=(v||[]).map(function(x,i){return '<div class="qa"><input aria-label="Vraag '+(i+1)+'" data-fk="'+esc(f.key)+'" data-i="'+i+'" data-p="q" value="'+esc(x.q)+'"><textarea class="short" aria-label="Antwoord '+(i+1)+'" data-fk="'+esc(f.key)+'" data-i="'+i+'" data-p="a">'+esc(x.a)+'</textarea><div class="row">'+(i?'<button type="button" data-up="'+esc(f.key)+'" data-i="'+i+'">Omhoog</button>':'')+'<button type="button" data-del="'+esc(f.key)+'" data-i="'+i+'">Verwijderen</button></div></div>'}).join('')+'<button type="button" class="addq" data-add="'+esc(f.key)+'">+ Vraag toevoegen</button>';
     lab=lab.replace('<label for="'+id+'">','<label>');
   }
-  var where=f.pages.length>1?'<div class="hint">Staat op: '+f.pages.map(function(p){return PN[p]}).join(' en ')+'.</div>':'';
+  var where=f.pages.length>1?'<div class="hint">Staat op: '+(function(n){return n.length>1?n.slice(0,-1).join(', ')+' en '+n[n.length-1]:n[0]})(f.pages.map(function(p){return PN[p]}))+'.</div>':'';
   return '<div class="fld">'+lab+h+where+'</div>';
 }
 function renderCms(){
@@ -363,10 +371,12 @@ $('cms').addEventListener('input',function(e){
   var t=e.target;
   if(t.dataset.k){dirty[t.dataset.k]=t.dataset.list?t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean):t.value;cmsBar()}
   else if(t.dataset.fk){faqOf(t.dataset.fk)[+t.dataset.i][t.dataset.p]=t.value;cmsBar()}
+  else if(t.dataset.alt){var pv=clone(cval(t.dataset.alt));pv.alt=t.value;dirty[t.dataset.alt]=pv;cmsBar()}
 });
 $('cms').addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.g){curG=t.dataset.g;renderCms();window.scrollTo(0,$('t-website').offsetTop-90);return}
+  if(t.dataset.pick){var fi=document.querySelector('[data-file="'+t.dataset.pick+'"]');if(fi)fi.click();return}
   if(t.dataset.reset){dirty[t.dataset.reset]=clone(C.defaults[t.dataset.reset]);renderCms();return}
   if(t.dataset.add){faqOf(t.dataset.add).push({q:'',a:''});renderCms();var q=document.querySelectorAll('[data-fk="'+t.dataset.add+'"][data-p="q"]');if(q.length)q[q.length-1].focus();return}
   if(t.dataset.del){if(!confirm('Deze vraag verwijderen?'))return;faqOf(t.dataset.del).splice(+t.dataset.i,1);renderCms();return}
@@ -378,6 +388,24 @@ $('cms').addEventListener('click',function(e){
   }
 });
 window.addEventListener('beforeunload',function(e){if(C&&unsaved()){e.preventDefault();e.returnValue=''}});
+// foto kiezen: in de browser verkleinen tot max. 1800 px en als JPEG uploaden
+$('cms').addEventListener('change',function(e){
+  var t=e.target,key=t.dataset&&t.dataset.file;if(!key||!t.files||!t.files[0])return;
+  var file=t.files[0];if(!/^image\//.test(file.type)){toast('Kies een foto (jpg, png of heic).');return}
+  toast('Foto verwerken...');
+  var load=window.createImageBitmap?createImageBitmap(file,{imageOrientation:'from-image'}):Promise.reject();
+  load.catch(function(){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=no;im.src=URL.createObjectURL(file)})})
+  .then(function(img){
+    var w=img.width,h=img.height,k=Math.min(1,1800/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+    return new Promise(function(ok){cv.toBlob(ok,'image/jpeg',0.82)});
+  })
+  .then(function(blob){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1])};r.readAsDataURL(blob)})})
+  .then(function(data){toast('Foto uploaden...');return api('photo-upload',{key:key,data:data})})
+  .then(function(r){var pv=clone(cval(key));dirty[key]={src:r.src,w:r.w,h:r.h,alt:pv.src===r.src?pv.alt:''};renderCms();var a=document.querySelector('[data-alt="'+key+'"]');if(a)a.focus();toast('Foto klaar. Beschrijf hem kort en klik op Opslaan en publiceren.')})
+  .catch(function(err){toast(err&&err.message?err.message:'Deze foto kon niet worden gelezen. Probeer een andere.')});
+  t.value='';
+});
 
 api('me').then(function(){load()}).catch(function(){showLogin()});
 })();

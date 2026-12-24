@@ -741,6 +741,46 @@
   "opt": true
  },
  {
+  "key": "over.persoon1_naam",
+  "label": "Persoon 1: naam",
+  "type": "text",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.persoon1_tekst",
+  "label": "Persoon 1: korte introductie",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.persoon2_naam",
+  "label": "Persoon 2: naam",
+  "type": "text",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
+  "key": "over.persoon2_tekst",
+  "label": "Persoon 2: korte introductie",
+  "type": "para",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Over ons",
+  "opt": false
+ },
+ {
   "key": "over.verhaal_titel",
   "label": "Verhaal: kop",
   "type": "text",
@@ -1038,6 +1078,26 @@
   ],
   "group": "Foto’s",
   "opt": false
+ },
+ {
+  "key": "foto.persoon1",
+  "label": "Over ons: foto persoon 1 (leeg = initiaal tonen)",
+  "type": "photo",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Foto’s",
+  "opt": true
+ },
+ {
+  "key": "foto.persoon2",
+  "label": "Over ons: foto persoon 2 (leeg = initiaal tonen)",
+  "type": "photo",
+  "pages": [
+   "over-ons"
+  ],
+  "group": "Foto’s",
+  "opt": true
  },
  {
   "key": "foto.schaak",

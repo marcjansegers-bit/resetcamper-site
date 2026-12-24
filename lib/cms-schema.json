@@ -1025,6 +1025,74 @@
   "opt": false
  },
  {
+  "key": "tracker.titel",
+  "label": "Resettracker onderaan: kop",
+  "type": "text",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tracker.tekst",
+  "label": "Resettracker onderaan: tekst",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "tracker.link",
+  "label": "Resettracker onderaan: knop, zo: [knoptekst](adres van de test)",
+  "type": "para",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": false
+ },
+ {
+  "key": "footer.socials",
+  "label": "Socials onderaan: één per regel, zo: [Instagram](https://www.instagram.com/...) (leeg = niet tonen)",
+  "type": "list",
+  "pages": [
+   "index",
+   "hoe-het-werkt",
+   "camper",
+   "pilot",
+   "over-ons",
+   "vragen",
+   "boeken",
+   "privacy"
+  ],
+  "group": "Op meerdere pagina’s",
+  "opt": true
+ },
+ {
   "key": "foto.camper-meer",
   "label": "Camper aan het meer",
   "type": "photo",

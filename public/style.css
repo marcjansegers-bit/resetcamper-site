@@ -432,3 +432,19 @@ textarea.field { min-height: 120px; resize: vertical; }
 .foot .tracker-go a:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .foot .socials { margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
 @media (max-width: 60rem) { .foot .tracker-text, .foot .tracker-go { grid-column: 1 / -1; } }
+
+/* over ons: de mensen achter de Resetcamper */
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.person { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-xl); align-items: end; }
+.person-photo { grid-row: 1 / span 2; aspect-ratio: 4 / 5; }
+.person-photo:not(:has(img))::before { content: attr(data-initial); position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(3rem, 6vw, 5rem)/1 var(--font-display); color: var(--color-muted); }
+.person h3 { align-self: end; font-size: var(--text-2xl); }
+.person p { align-self: start; margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 36ch; }
+@media (max-width: 60rem) {
+  .team { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
+}
+@media (max-width: 40rem) {
+  .person { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .person-photo { grid-row: auto; max-width: 260px; }
+  .person p { margin-top: 0; }
+}

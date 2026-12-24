@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const store = require('../lib/store');
 const { ip } = require('../lib/auth');
-const { DAYS, isDate, endFor, overlap } = require('../lib/booking');
+const { DAYS, isDate, endFor, settings, busy, checkStart } = require('../lib/booking');
 const mail = require('../lib/mail');
 
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
@@ -30,9 +30,10 @@ module.exports = async (req, res) => {
     }
     const einddatum = endFor(duur, start);
     if (start) {
-      const all = await store.readAll('crm/bookings/');
-      const clash = all.some((x) => x.status === 'bevestigd' && x.startdatum && overlap(start, einddatum, x.startdatum, x.einddatum));
-      if (clash) return res.status(409).json({ error: 'Deze periode is al bezet. Kies een andere datum.' });
+      const [set, ranges] = await Promise.all([settings(store), busy(store)]);
+      const why = checkStart(duur, start, set, ranges);
+      if (why === 'BEZET') return res.status(409).json({ error: 'Deze periode is al bezet. Kies een andere datum.' });
+      if (why) return res.status(400).json({ error: why, veld: 'start' });
     }
     const now = new Date().toISOString();
     const cid = store.customerId(email);

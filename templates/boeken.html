@@ -23,6 +23,7 @@
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kalender.css">
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -61,11 +62,21 @@
 <select class="field" id="aantal" name="aantal"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
 <p class="note">We kijken samen met je of het past in de camper.</p></div>
 
-<div class="bsec"><div class="bsec-head"><span class="bsec-n" aria-hidden="true">3</span><h2>Wanneer?</h2></div><p class="hint">De pilot start in maart 2027. Een ruwe wens is genoeg.</p>
-<div class="row"><div><label class="l" for="start">Gewenste startdatum</label><input class="field" type="date" id="start" name="start" min="2027-03-01" aria-describedby="e-wanneer e-bezet"></div>
-<div><label class="l" for="seizoen">Of een periode</label><select class="field" id="seizoen" name="seizoen" aria-describedby="e-wanneer"><option value="">Kies een periode</option><option>Maart 2027 (pilot)</option><option>April tot en met juni 2027</option><option>Zomer 2027</option><option>Later in 2027</option><option>Ik weet het nog niet</option></select></div></div>
+<div class="bsec"><div class="bsec-head"><span class="bsec-n" aria-hidden="true">3</span><h2>Wanneer?</h2></div><p class="hint" data-cms="boeken.wanneer">Kies in de kalender een vrije startdatum. Weet je nog geen datum? Kies dan een periode, dat is ook goed.</p>
+<div class="kal" id="kal" hidden>
+<div class="kal-head"><button type="button" class="kal-nav" id="kal-prev" aria-label="Vorige maand">&larr;</button><h3 class="kal-title" id="kal-title" aria-live="polite"></h3><button type="button" class="kal-nav" id="kal-next" aria-label="Volgende maand">&rarr;</button></div>
+<p class="kal-tip" id="kal-tip" role="status"></p>
+<div class="kal-grid" id="kal-grid" role="group" aria-labelledby="kal-title"></div>
+<ul class="kal-legend" aria-label="Uitleg kalender"><li><span class="kal-sw kal-sw--vrij"></span>Vrij</li><li><span class="kal-sw kal-sw--bezet"></span>Bezet</li><li><span class="kal-sw kal-sw--kies"></span>Jouw keuze</li></ul>
+<p class="kal-pick" id="kal-pick" aria-live="polite"></p>
+<p class="note" data-cms="boeken.kalender">Wij bevestigen je reservering persoonlijk. Tot die tijd houden we de datum niet voor je vast, en je betaalt nu niets.</p>
+</div>
+<input type="hidden" id="start" name="start">
+<noscript><p class="note">Zet JavaScript aan om de kalender te zien, of kies hieronder een periode.</p></noscript>
+<div class="row"><div><label class="l" for="seizoen">Of een periode</label><select class="field" id="seizoen" name="seizoen" aria-describedby="e-wanneer"><option value="">Kies een periode</option><option>Maart 2027 (pilot)</option><option>April tot en met juni 2027</option><option>Zomer 2027</option><option>Later in 2027</option><option>Ik weet het nog niet</option></select></div></div>
 <label class="chk"><input type="checkbox" id="flex" name="flex"> Ik ben flexibel in mijn data</label>
-<div class="err" id="e-wanneer" role="alert">Vul een datum of een periode in.</div></div>
+<div class="err" id="e-wanneer" role="alert">Kies een startdatum of een periode.</div>
+<div class="err" id="e-bezet" role="alert">Deze periode is al bezet. Kies een andere datum.</div></div>
 
 <div class="bsec"><div class="bsec-head"><span class="bsec-n" aria-hidden="true">4</span><h2>Waar wil je ruimte voor?</h2></div><p class="hint">Alles uit het Reset-pakket zit erbij. Dit helpt ons je reset persoonlijker te maken.</p>
 <label class="chk"><input type="checkbox" id="x-gebed" name="x-gebed"> Ik wil graag ruimte voor stilte, gebed en tijd met God</label>
@@ -79,7 +90,6 @@
 <label class="l" for="tel">Telefoon (niet verplicht)</label><input class="field" type="tel" id="tel" name="tel" autocomplete="tel">
 <label class="l" for="bericht">Wat zoek je in een reset?</label><textarea class="field" id="bericht" name="bericht" placeholder="Eén of twee zinnen is genoeg."></textarea>
 <label class="chk"><input type="checkbox" id="akkoord" name="akkoord" required aria-describedby="e-akkoord"> <span>Ik vind het goed dat De Resetcamper mijn gegevens gebruikt om contact met me op te nemen over deze aanvraag. <a class="nowrap" href="/privacy" target="_blank" rel="noopener">Lees ons privacybeleid</a>.</span></label>
-<div class="err" id="e-bezet" role="alert">Deze periode is al bezet. Kies een andere datum.</div>
 <div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="err" id="e-akkoord" role="alert">Vink dit aan om je aanvraag te versturen.</div>
 <button class="btn btn--quiet submit" type="submit">Verstuur aanvraag</button></div>

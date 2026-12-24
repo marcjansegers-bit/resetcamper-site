@@ -2,7 +2,8 @@
 const store = require('../../lib/store');
 const auth = require('../../lib/auth');
 const mail = require('../../lib/mail');
-const { STATUSES, isDate, endFor, overlap } = require('../../lib/booking');
+const { STATUSES, isDate, addDays, endFor, overlap, settings, busy, SETTINGS_PATH } = require('../../lib/booking');
+const crypto = require('crypto');
 const cms = require('../../lib/cms');
 
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
@@ -61,8 +62,8 @@ module.exports = async (req, res) => {
     if (action === 'me') return send(res, 200, { ok: true, user: { id: me.id, naam: me.naam }, users: auth.USERS.map((u) => ({ id: u.id, naam: u.naam })), mail: mail.configured() });
 
     if (action === 'data') {
-      const [customers, bookings] = await Promise.all([store.readAll('crm/customers/'), store.readAll('crm/bookings/')]);
-      return send(res, 200, { customers, bookings, mail: mail.configured(), user: { id: me.id, naam: me.naam }, users: auth.USERS.map((u) => ({ id: u.id, naam: u.naam })) });
+      const [customers, bookings, blocks, set] = await Promise.all([store.readAll('crm/customers/'), store.readAll('crm/bookings/'), store.readAll('crm/blocks/'), settings(store)]);
+      return send(res, 200, { customers, bookings, blocks, settings: set, mail: mail.configured(), user: { id: me.id, naam: me.naam }, users: auth.USERS.map((u) => ({ id: u.id, naam: u.naam })) });
     }
 
     if (action === 'export') {
@@ -97,10 +98,11 @@ module.exports = async (req, res) => {
         b.startdatum = s; b.einddatum = isDate(body.einddatum) ? body.einddatum : endFor(b.duur, s);
         log.push(`Periode: ${b.startdatum || '-'} t/m ${b.einddatum || '-'}`);
       } else if (body.einddatum !== undefined && isDate(body.einddatum)) { b.einddatum = body.einddatum; }
-      if (b.status === 'bevestigd' && b.startdatum && b.einddatum) {
-        const all = await store.readAll('crm/bookings/');
-        const clash = all.find((x) => x.ref !== b.ref && x.status === 'bevestigd' && x.startdatum && overlap(b.startdatum, b.einddatum, x.startdatum, x.einddatum));
-        if (clash) return send(res, 409, { error: `Overlapt met bevestigde boeking ${clash.ref}.` });
+      if (b.startdatum && b.einddatum && b.einddatum <= b.startdatum) return send(res, 400, { error: 'De einddatum moet na de startdatum liggen.' });
+      if (b.status === 'bevestigd') {
+        if (!b.startdatum || !b.einddatum) return send(res, 400, { error: 'Vul eerst een start- en einddatum in. Pas dan kun je de reservering bevestigen.' });
+        const clash = (await busy(store)).find((x) => x.ref !== b.ref && overlap(b.startdatum, b.einddatum, x.start, x.end));
+        if (clash) return send(res, 409, { error: clash.soort === 'blok' ? 'Deze periode is geblokkeerd in de kalender.' : `Overlapt met bevestigde reservering ${clash.ref}.` });
       }
       if (body.notities !== undefined && str(body.notities, 4000) !== (b.notities || '')) { b.notities = str(body.notities, 4000); log.push('Notitie bijgewerkt'); }
       if (body.toegewezen !== undefined) {
@@ -202,6 +204,61 @@ module.exports = async (req, res) => {
       b.historie.push({ op: new Date().toISOString(), wat: 'Bevestigingsmail opnieuw verstuurd', door: me.naam });
       await store.writeJson(store.P.booking(ref), b);
       return send(res, 200, { ok: true });
+    }
+
+    if (action === 'mail-reserved') { // reservering bevestigd: mail naar de gast
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const ref = str(body.ref, 20);
+      if (!/^RC-[0-9A-F]{8}$/.test(ref)) return send(res, 400, { error: 'Ongeldige referentie.' });
+      const b = await store.readJson(store.P.booking(ref));
+      if (!b) return send(res, 404, { error: 'Aanmelding niet gevonden.' });
+      if (b.status !== 'bevestigd' || !b.startdatum || !b.einddatum) return send(res, 400, { error: 'Bevestig eerst de reservering met een start- en einddatum.' });
+      const c = await store.readJson(store.P.customer(b.customerId));
+      if (!c) return send(res, 404, { error: 'Contact niet gevonden.' });
+      if (!mail.configured()) return send(res, 503, { error: 'Mail is nog niet ingesteld (SMTP_USER en SMTP_PASS).' });
+      await mail.sendReserved(b, c);
+      const now = new Date().toISOString();
+      b.mail = { ...(b.mail || {}), reservering: now };
+      b.historie.push({ op: now, wat: 'Mail "reservering bevestigd" verstuurd', door: me.naam });
+      await store.writeJson(store.P.booking(ref), b);
+      return send(res, 200, { ok: true, booking: b });
+    }
+
+    if (action === 'block-save') { // periode blokkeren, bijvoorbeeld voor onderhoud of eigen gebruik
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const start = str(body.start, 10), tot = str(body.tot, 10), reden = str(body.reden, 200);
+      if (!isDate(start) || !isDate(tot)) return send(res, 400, { error: 'Vul een begin- en einddatum in.' });
+      if (tot < start) return send(res, 400, { error: 'De einddatum ligt voor de begindatum.' });
+      const end = addDays(tot, 1); // opgeslagen als [start, end)
+      const id = body.id ? str(body.id, 20) : crypto.randomBytes(5).toString('hex');
+      if (!/^[0-9a-f]{10}$/.test(id)) return send(res, 400, { error: 'Ongeldig id.' });
+      const path = `crm/blocks/${id}.json`;
+      const old = body.id ? await store.readJson(path) : null;
+      if (body.id && !old) return send(res, 404, { error: 'Blokkade niet gevonden.' });
+      const clash = (await busy(store)).find((x) => x.soort === 'reservering' && overlap(start, end, x.start, x.end));
+      if (clash) return send(res, 409, { error: `In deze periode staat al bevestigde reservering ${clash.ref}.` });
+      const now = new Date().toISOString();
+      const blk = { ...(old || { createdAt: now, door: me.naam }), id, start, end, reden, updatedAt: now, bijgewerktDoor: me.naam };
+      await store.writeJson(path, blk);
+      return send(res, 200, { ok: true, block: blk });
+    }
+
+    if (action === 'block-delete') {
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const id = str(body.id, 20);
+      if (!/^[0-9a-f]{10}$/.test(id)) return send(res, 400, { error: 'Ongeldig id.' });
+      await store.remove(`crm/blocks/${id}.json`);
+      return send(res, 200, { ok: true });
+    }
+
+    if (action === 'settings-save') { // vanaf wanneer en tot wanneer de website reserveringen aanneemt
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const vanaf = str(body.vanaf, 10), tot = str(body.tot, 10);
+      if (!isDate(vanaf) || !isDate(tot)) return send(res, 400, { error: 'Vul beide datums in.' });
+      if (tot < vanaf) return send(res, 400, { error: 'De einddatum ligt voor de begindatum.' });
+      const set = { vanaf, tot, updatedAt: new Date().toISOString(), door: me.naam };
+      await store.writeJson(SETTINGS_PATH, set);
+      return send(res, 200, { ok: true, settings: set });
     }
 
     if (action === 'content') { // websiteteksten: velden, standaardtekst en wat is aangepast

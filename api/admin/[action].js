@@ -14,6 +14,22 @@ function csvCell(v) {
   return '"' + s.replace(/"/g, '""') + '"';
 }
 
+// Breedte en hoogte uit een JPEG lezen (SOF-blok); null als het geen JPEG is.
+function jpegSize(b) {
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if ((m >= 0xc0 && m <= 0xc3) || (m >= 0xc5 && m <= 0xc7) || (m >= 0xc9 && m <= 0xcb) || (m >= 0xcd && m <= 0xcf)) {
+      const h = b.readUInt16BE(i + 5), w = b.readUInt16BE(i + 7);
+      return w && h ? { w, h } : null;
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
 module.exports = async (req, res) => {
   const action = String(req.query.action || '');
   const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -108,9 +124,60 @@ module.exports = async (req, res) => {
       if (body.tel !== undefined) c.tel = str(body.tel, 40);
       if (body.notities !== undefined) c.notities = str(body.notities, 4000);
       if (body.notities !== undefined) c.notitiesDoor = me.naam;
+      if (body.nieuwsbrief !== undefined && !!body.nieuwsbrief !== !!c.nieuwsbrief) {
+        const now = new Date().toISOString();
+        c.nieuwsbrief = !!body.nieuwsbrief;
+        if (c.nieuwsbrief) { c.nieuwsbriefOp = now; c.nieuwsbriefBron = `vastgelegd door ${me.naam}`; delete c.nieuwsbriefUit; }
+        else c.nieuwsbriefUit = now;
+      }
       c.updatedAt = new Date().toISOString();
       await store.writeJson(p, c);
       return send(res, 200, { ok: true, customer: c });
+    }
+
+    if (action === 'photo-upload') { // foto voor de website, al verkleind in de browser
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const buf = Buffer.from(String(body.data || ''), 'base64');
+      if (buf.length < 1000 || buf.length > 3 * 1024 * 1024) return send(res, 400, { error: 'De foto is te groot of leeg. Kies een andere foto.' });
+      const size = jpegSize(buf);
+      if (!size) return send(res, 400, { error: 'Dit bestand is geen geldige foto.' });
+      const slot = String(body.key || '').replace(/^foto\./, '').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'foto';
+      const path = `cms/photos/${slot}-${Date.now().toString(36)}-${require('crypto').randomBytes(3).toString('hex')}.jpg`;
+      await store.writeFile(path, buf, 'image/jpeg');
+      return send(res, 200, { ok: true, src: `/api/photo?p=${path}`, w: size.w, h: size.h });
+    }
+
+    if (action === 'contact-add') { // zelf een contact toevoegen
+      if (req.method !== 'POST') return send(res, 405, { error: 'method' });
+      const naam = str(body.naam, 120), email = str(body.email, 200).toLowerCase();
+      if (!naam) return send(res, 400, { error: 'Vul een naam in.' });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { error: 'Vul een geldig e-mailadres in.' });
+      const id = store.customerId(email);
+      if (await store.readJson(store.P.customer(id))) return send(res, 409, { error: 'Er staat al een contact met dit e-mailadres.', id });
+      const now = new Date().toISOString();
+      const nieuws = body.nieuwsbrief === true;
+      const notities = str(body.notities, 4000);
+      const c = {
+        id, email, naam, tel: str(body.tel, 40), notities, ...(notities ? { notitiesDoor: me.naam } : {}),
+        bron: 'handmatig', toegevoegdDoor: me.naam,
+        nieuwsbrief: nieuws, ...(nieuws ? { nieuwsbriefOp: now, nieuwsbriefBron: `vastgelegd door ${me.naam}` } : {}),
+        createdAt: now, updatedAt: now,
+      };
+      await store.writeJson(store.P.customer(id), c);
+      return send(res, 200, { ok: true, customer: c });
+    }
+
+    if (action === 'export-contacts') {
+      const [customers, bookings] = await Promise.all([store.readAll('crm/customers/'), store.readAll('crm/bookings/')]);
+      const alleenNieuws = String(req.query.nieuws || '') === '1';
+      const BRON = { aanmelding: 'Aanmelding', interesselijst: 'Nieuwslijst', handmatig: 'Zelf toegevoegd' };
+      const head = ['Naam', 'E-mail', 'Telefoon', 'Eerste contact via', 'Wil nieuws', 'Nieuws sinds', 'Aanmeldingen', 'Contact sinds', 'Notities'];
+      const rows = customers.filter((c) => !alleenNieuws || c.nieuwsbrief).sort((a, b) => (a.naam || a.email).localeCompare(b.naam || b.email)).map((c) =>
+        [c.naam, c.email, c.tel, BRON[c.bron] || 'Aanmelding', c.nieuwsbrief ? 'ja' : 'nee', c.nieuwsbrief ? c.nieuwsbriefOp : '', bookings.filter((b) => b.customerId === c.id).length, c.createdAt, c.notities].map(csvCell).join(','));
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="resetcamper-${alleenNieuws ? 'nieuws' : 'contacten'}.csv"`);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send('\ufeff' + [head.map(csvCell).join(','), ...rows].join('\n'));
     }
 
     if (action === 'delete') { // AVG: klant en alle bijbehorende boekingen verwijderen

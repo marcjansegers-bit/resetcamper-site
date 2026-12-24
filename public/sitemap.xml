@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://resetcamper.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://resetcamper.vercel.app/hoe-het-werkt</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/camper</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/pilot</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/over-ons</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/vragen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/boeken</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resetcamper.vercel.app/privacy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

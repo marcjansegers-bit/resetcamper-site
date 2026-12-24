@@ -39,8 +39,10 @@ module.exports = async (req, res) => {
     const cp = store.P.customer(cid);
     const existing = await store.readJson(cp);
     const customer = {
-      id: cid, email, naam, tel: str(b.tel, 40),
+      ...(existing || {}), // nieuwsbrief, bron en notities blijven bewaard
+      id: cid, email, naam, tel: str(b.tel, 40) || existing?.tel || '',
       notities: existing?.notities || '',
+      bron: existing?.bron || 'aanmelding',
       createdAt: existing?.createdAt || now, updatedAt: now, toestemmingOp: now,
     };
     await store.writeJson(cp, customer);

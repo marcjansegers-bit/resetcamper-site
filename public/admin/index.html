@@ -79,7 +79,12 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .cal .d.o{opacity:.45}.cal .d.t{border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent)}
 .cal .d i{font-style:normal;font-weight:600;display:block;margin-bottom:3px}
 .cal .e{display:block;border-radius:2px;padding:1px 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;cursor:pointer;border:0;width:100%;text-align:left}
-.cal .e.bevestigd{background:var(--color-heath);color:var(--color-heath-ink)}.cal .e.open{background:var(--color-accent-2)}
+.cal .e.bevestigd{background:var(--color-heath);color:var(--color-heath-ink)}.cal .e.open{background:var(--color-accent-2)}.cal .e.blok{background:repeating-linear-gradient(135deg,var(--color-paper-3) 0 4px,var(--color-paper-2) 4px 8px);color:var(--color-ink-2);box-shadow:inset 0 0 0 1px var(--color-rule)}
+.cal-bar{display:flex;gap:var(--space-sm);flex-wrap:wrap;align-items:center;margin-bottom:var(--space-md)}.cal-bar .sp{flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-lg);margin:var(--space-md) 0;padding:0;list-style:none;font-size:var(--text-sm);color:var(--color-muted)}.legend li{display:inline-flex;align-items:center;gap:var(--space-xs)}.legend i{display:inline-block;width:14px;height:14px;border-radius:2px}
+.set{display:grid;grid-template-columns:1fr 1fr auto;gap:var(--space-sm);align-items:end;max-width:640px}.set label{margin-top:0}
+.warn{background:var(--color-paper-2);border-left:2px solid var(--red);padding:var(--space-sm) var(--space-md);font-size:var(--text-sm);margin:var(--space-md) 0}
+.ok{background:var(--color-paper-2);border-left:2px solid var(--color-heath);padding:var(--space-sm) var(--space-md);font-size:var(--text-sm);margin:var(--space-md) 0}
 .note{background:var(--color-paper-2);border-left:2px solid var(--color-accent);padding:var(--space-sm) var(--space-md);font-size:var(--text-sm);color:var(--color-ink-2);margin-bottom:var(--space-md)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--color-night);color:var(--color-night-ink);padding:var(--space-sm) var(--space-lg);border-radius:var(--radius-pill);font-size:var(--text-sm);z-index:50;display:none;max-width:90vw}
 .sub{font:400 var(--text-xl)/1.2 var(--font-display);margin:var(--space-xl) 0 var(--space-xs)}
@@ -107,7 +112,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .savebar{position:sticky;bottom:0;display:flex;gap:var(--space-sm);align-items:center;justify-content:space-between;flex-wrap:wrap;padding:var(--space-md) 0;margin-top:var(--space-lg);background:var(--color-paper);border-top:1px solid var(--color-ink)}
 .savebar span{font-size:var(--text-sm);color:var(--color-muted)}
 @media(max-width:860px){.cms{grid-template-columns:1fr}.cms-nav{position:static;grid-template-columns:repeat(2,1fr);column-gap:var(--space-md)}}
-@media(max-width:760px){.wrap{padding:var(--space-lg) var(--space-md) var(--space-2xl)}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.card{grid-template-columns:1fr}.cal .d{min-height:62px;padding:3px}.cal .e{font-size:0;height:8px;padding:0}.row2{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.top .who{display:none}}
+@media(max-width:760px){.set{grid-template-columns:1fr 1fr}.set .btn{grid-column:1/-1}.wrap{padding:var(--space-lg) var(--space-md) var(--space-2xl)}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.card{grid-template-columns:1fr}.cal .d{min-height:62px;padding:3px}.cal .e{font-size:0;height:8px;padding:0}.row2{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.top .who{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -143,9 +148,16 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
   </section>
   <section id="t-website" hidden><div id="cms"><p class="empty">Teksten laden...</p></div></section>
   <section id="t-kalender" hidden>
+    <div class="cal-bar"><button class="btn dark" id="blk-add" type="button">Periode blokkeren</button><span class="sp"></span><a class="btn ghost" href="https://resetcamper.vercel.app/boeken" target="_blank" rel="noopener">Bekijk de kalender op de website</a></div>
     <div class="cal-h"><button class="btn ghost" id="pm" aria-label="Vorige maand">←</button><h2 id="cm"></h2><button class="btn ghost" id="nm" aria-label="Volgende maand">→</button></div>
     <div class="cal" id="cal"></div>
-    <p class="note" style="margin-top:var(--space-md)">Donkergroen is bevestigd en blokkeert de datum op de website. Geel is nog niet bevestigd.</p>
+    <ul class="legend"><li><i style="background:var(--color-heath)"></i>Bevestigde reservering: bezet op de website</li><li><i style="background:var(--color-accent-2)"></i>Aanvraag, nog niet bevestigd: op de website nog vrij</li><li><i style="background:repeating-linear-gradient(135deg,var(--color-paper-3) 0 3px,var(--color-paper-2) 3px 6px);box-shadow:inset 0 0 0 1px var(--color-rule)"></i>Geblokkeerd: bezet op de website</li></ul>
+    <h3 class="sub">Reserveren via de website</h3>
+    <p style="margin:0 0 var(--space-sm);color:var(--color-muted);font-size:var(--text-sm)">Bezoekers kunnen alleen een startdatum binnen deze periode kiezen. Een weekend begint op vrijdag, een midweek op maandag.</p>
+    <div class="set"><div><label for="set-v">Vanaf</label><input type="date" id="set-v"></div><div><label for="set-t">Tot en met</label><input type="date" id="set-t"></div><button class="btn dark" id="set-save" type="button">Opslaan</button></div>
+    <div class="err" id="set-err" role="alert"></div><div id="set-info" style="font-size:var(--text-xs);color:var(--color-muted)"></div>
+    <h3 class="sub">Geblokkeerde periodes</h3>
+    <div class="list" id="blist2"></div>
   </section>
 </main>
 
@@ -156,7 +168,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 (function(){
 var $=function(i){return document.getElementById(i)};
 var ST={nieuw:'Nieuw',in_gesprek:'In gesprek',bevestigd:'Bevestigd',afgerond:'Afgerond',geannuleerd:'Geannuleerd'};
-var D={customers:[],bookings:[],users:[],user:null,mail:false},cm=new Date(),pick=null;
+var D={customers:[],bookings:[],blocks:[],settings:{},users:[],user:null,mail:false},cm=new Date(),pick=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3200)}
 function api(a,body){
@@ -171,6 +183,8 @@ var BRON={aanmelding:'Aangemeld via de website',interesselijst:'Ingeschreven voo
 function nB(c){return D.bookings.filter(function(b){return b.customerId===c.id}).length}
 function tags(c){var t='';if(c.nieuwsbrief)t+='<span class="pill nieuws">Wil nieuws</span>';if(c.bron==='interesselijst'&&!nB(c))t+='<span class="pill bron">Nieuwslijst</span>';if(c.bron==='handmatig')t+='<span class="pill bron">Zelf toegevoegd</span>';return t}
 function nm(id){var u=D.users.filter(function(x){return x.id===id})[0];return u?u.naam.split(' ')[0]:''}
+function minus1(s){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)}
+function ov(a1,a2,b1,b2){return a1<b2&&b1<a2}
 function when(b){return b.startdatum?fmtD(b.startdatum)+' t/m '+fmtD(b.einddatum):(b.periode||'Nog niet bekend')+(b.flexibel?' (flexibel)':'')}
 
 /* ---------- login ---------- */
@@ -194,7 +208,7 @@ $('out').addEventListener('click',function(){api('logout',{}).then(function(){sh
 
 /* ---------- laden ---------- */
 function load(){
-  return api('data').then(function(r){D=r;$('login').hidden=true;$('app').hidden=false;$('out').style.display='';$('who').textContent='Ingelogd als '+r.user.naam;render()}).catch(function(e){if(e.status===401)showLogin();else toast(e.message)});
+  return api('data').then(function(r){D=r;D.blocks=D.blocks||[];D.settings=D.settings||{};$('login').hidden=true;$('app').hidden=false;$('out').style.display='';$('who').textContent='Ingelogd als '+r.user.naam;render()}).catch(function(e){if(e.status===401)showLogin();else toast(e.message)});
 }
 function render(){
   $('notice').innerHTML=D.mail?'':'<div class="note"><strong>Bevestigingsmails staan nog uit.</strong> Aanvragen worden wel opgeslagen. Voeg in Vercel SMTP_USER en SMTP_PASS toe om automatische mails te versturen.</div>';
@@ -234,24 +248,49 @@ function openB(ref){
   var hist=(b.historie||[]).slice().reverse().map(function(h){return '<div>'+fmtT(h.op)+' · '+esc(h.wat)+(h.door?' ('+esc(h.door)+')':'')+'</div>'}).join('');
   openP('<button class="btn ghost" data-close>Sluiten</button>'+
    '<h2>'+esc(c.naam)+'</h2><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span> <span style="color:var(--color-muted);font-size:var(--text-sm)">'+esc(b.ref)+'</span>'+
-   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Telefoon</dt><dd>'+(c.tel?'<a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+'</a>':'-')+'</dd><dt>Reset</dt><dd>'+esc(b.duur)+'</dd><dt>Met wie</dt><dd>'+esc(b.wie)+' ('+esc(b.aantal)+')</dd><dt>Wanneer</dt><dd>'+esc(when(b))+'</dd><dt>Extra</dt><dd>'+(b.extras&&b.extras.length?esc(b.extras.join(', ')):'-')+'</dd><dt>Bericht</dt><dd>'+(esc(b.bericht)||'-')+'</dd><dt>Mails</dt><dd>'+(b.mail&&b.mail.bevestiging?'Bevestiging verstuurd':'Nog geen bevestiging verstuurd')+'</dd></dl>'+
+   '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Telefoon</dt><dd>'+(c.tel?'<a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+'</a>':'-')+'</dd><dt>Reset</dt><dd>'+esc(b.duur)+'</dd><dt>Met wie</dt><dd>'+esc(b.wie)+' ('+esc(b.aantal)+')</dd><dt>Wanneer</dt><dd>'+esc(when(b))+'</dd><dt>Extra</dt><dd>'+(b.extras&&b.extras.length?esc(b.extras.join(', ')):'-')+'</dd><dt>Bericht</dt><dd>'+(esc(b.bericht)||'-')+'</dd><dt>Mails</dt><dd>'+(b.mail&&b.mail.bevestiging?'Ontvangstbevestiging verstuurd':'Nog geen ontvangstbevestiging verstuurd')+(b.mail&&b.mail.reservering?'<br>Reservering bevestigd per mail op '+fmtT(b.mail.reservering):'')+'</dd></dl>'+resBox(b,c)+
    '<div class="row2"><div><label for="d-s">Status</label><select id="d-s">'+so+'</select></div><div><label for="d-t">Toegewezen aan</label><select id="d-t">'+uo+'</select></div></div>'+
    '<div class="row2"><div><label for="d-a">Startdatum</label><input type="date" id="d-a" value="'+esc(b.startdatum)+'"></div><div><label for="d-e">Einddatum</label><input type="date" id="d-e" value="'+esc(b.einddatum)+'"></div></div>'+
    '<label for="d-n">Notities (alleen voor jullie)</label><textarea id="d-n">'+esc(b.notities)+'</textarea>'+
    '<div class="err" id="d-err" role="alert"></div>'+
-   '<div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="d-save">Opslaan</button><button class="btn ghost" id="d-mail">Bevestigingsmail opnieuw sturen</button><button class="btn ghost" id="d-cust">Naar klant</button></div>'+
+   '<div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="d-save">Opslaan</button><button class="btn ghost" id="d-mail">Ontvangstbevestiging opnieuw sturen</button><button class="btn ghost" id="d-cust">Naar klant</button></div>'+
    '<h3 class="sub">Geschiedenis</h3><div class="hist">'+hist+'</div>');
   $('d-save').addEventListener('click',function(){
     $('d-save').disabled=true;$('d-err').textContent='';
     var body={ref:b.ref,status:$('d-s').value,toegewezen:$('d-t').value,notities:$('d-n').value,startdatum:$('d-a').value};
     if($('d-e').value)body.einddatum=$('d-e').value;
-    api('booking',body).then(function(r){var i=D.bookings.findIndex(function(x){return x.ref===b.ref});D.bookings[i]=r.booking;render();toast('Opgeslagen');openB(b.ref)}).catch(function(e){$('d-err').textContent=e.message}).then(function(){var s=$('d-save');if(s)s.disabled=false});
+    api('booking',body).then(function(r){var i=D.bookings.findIndex(function(x){return x.ref===b.ref});D.bookings[i]=r.booking;render();toast('Opgeslagen');openB(b.ref)}).catch(function(e){$('d-err').textContent=e.message;if(e.status===409||e.status===400)$('d-s').value=b.status}).then(function(){var s=$('d-save');if(s)s.disabled=false});
   });
   $('d-mail').addEventListener('click',function(){
     if(!confirm('Bevestigingsmail opnieuw sturen naar '+c.email+'?'))return;
     api('mail',{ref:b.ref}).then(function(){toast('Mail verstuurd');load().then(function(){openB(b.ref)})}).catch(function(e){$('d-err').textContent=e.message});
   });
   $('d-cust').addEventListener('click',function(){openK(c.id)});
+  [].forEach.call($('sheet').querySelectorAll('[data-ov]'),function(el){el.addEventListener('click',function(){openB(el.dataset.ov)})});
+  var bc=$('d-conf');if(bc)bc.addEventListener('click',function(){
+    if(!$('d-a').value){$('d-err').textContent='Vul eerst een startdatum in.';$('d-a').focus();return}
+    $('d-s').value='bevestigd';$('d-save').click();
+  });
+  var rm=$('d-rmail');if(rm)rm.addEventListener('click',function(){
+    if(!confirm('Mail "reservering bevestigd" sturen naar '+c.email+'?'))return;
+    rm.disabled=true;
+    api('mail-reserved',{ref:b.ref}).then(function(r){var i=D.bookings.findIndex(function(x){return x.ref===b.ref});D.bookings[i]=r.booking;toast('Mail verstuurd');openB(b.ref)}).catch(function(e){$('d-err').textContent=e.message;rm.disabled=false});
+  });
+}
+// Blok over reserveren in het aanmeldingspaneel: overlap met andere aanvragen en de mail na bevestiging.
+function resBox(b,c){
+  var h='';
+  if(b.startdatum&&b.einddatum){
+    var o=D.bookings.filter(function(x){return x.ref!==b.ref&&x.startdatum&&x.einddatum&&x.status!=='geannuleerd'&&x.status!=='afgerond'&&ov(b.startdatum,b.einddatum,x.startdatum,x.einddatum)});
+    var bl=D.blocks.filter(function(x){return ov(b.startdatum,b.einddatum,x.start,x.end)});
+    if(o.length||bl.length)h+='<div class="warn"><strong>Let op: deze periode overlapt met</strong>'+o.map(function(x){return '<div><button type="button" class="reset" data-ov="'+esc(x.ref)+'" style="background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit">'+esc(cust(x.customerId).naam)+'</button> ('+esc(ST[x.status])+', '+esc(when(x))+')</div>'}).join('')+bl.map(function(x){return '<div>Geblokkeerd: '+fmtD(x.start)+' t/m '+fmtD(minus1(x.end))+(x.reden?' ('+esc(x.reden)+')':'')+'</div>'}).join('')+'</div>';
+  }
+  if(b.status==='bevestigd'&&b.startdatum){
+    h+='<div class="ok"><strong>Gereserveerd.</strong> Deze periode staat op de website als bezet.'+(D.mail?'<div style="margin-top:var(--space-sm)"><button class="btn ghost" id="d-rmail" type="button">'+(b.mail&&b.mail.reservering?'Mail \u201creservering bevestigd\u201d nog eens sturen':'Mail \u201creservering bevestigd\u201d sturen')+'</button></div>':'<div style="margin-top:var(--space-2xs)">Laat het de gast zelf weten: automatische mails staan nog uit.</div>')+'</div>';
+  }else if(b.status!=='geannuleerd'&&b.status!=='afgerond'){
+    h+='<div class="note" style="margin-top:var(--space-md)"><strong>Nog niet gereserveerd.</strong> Op de website is deze periode nog vrij. '+(b.startdatum?'Klopt de periode? Bevestig dan de reservering.':'Vul hieronder eerst een startdatum in.')+'<div style="margin-top:var(--space-sm)"><button class="btn dark" id="d-conf" type="button">Reservering bevestigen</button></div></div>';
+  }
+  return h;
 }
 
 /* ---------- klanten ---------- */
@@ -312,12 +351,40 @@ function renderC(){
   for(var i=0;i<off;i++)h+='<div class="d o"></div>';
   for(var d=1;d<=days;d++){
     var key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    var ev=D.bookings.filter(function(b){return b.status!=='geannuleerd'&&b.status!=='afgerond'&&b.startdatum&&b.einddatum&&b.startdatum<=key&&key<b.einddatum}).map(function(b){return '<button class="e '+(b.status==='bevestigd'?'bevestigd':'open')+'" data-ref="'+esc(b.ref)+'" title="'+esc(cust(b.customerId).naam)+'">'+esc(cust(b.customerId).naam)+'</button>'}).join('');
+    var ev=D.blocks.filter(function(x){return x.start<=key&&key<x.end}).map(function(x){return '<button class="e blok" data-blk="'+esc(x.id)+'" title="Geblokkeerd'+(x.reden?': '+esc(x.reden):'')+'">'+esc(x.reden||'Geblokkeerd')+'</button>'}).join('')+D.bookings.filter(function(b){return b.status!=='geannuleerd'&&b.status!=='afgerond'&&b.startdatum&&b.einddatum&&b.startdatum<=key&&key<b.einddatum}).map(function(b){return '<button class="e '+(b.status==='bevestigd'?'bevestigd':'open')+'" data-ref="'+esc(b.ref)+'" title="'+esc(cust(b.customerId).naam)+'">'+esc(cust(b.customerId).naam)+'</button>'}).join('');
     h+='<div class="d'+(key===today?' t':'')+'"><i>'+d+'</i>'+ev+'</div>';
   }
   $('cal').innerHTML=h;
-  [].forEach.call($('cal').querySelectorAll('.e'),function(el){el.addEventListener('click',function(){openB(el.dataset.ref)})});
+  [].forEach.call($('cal').querySelectorAll('.e'),function(el){el.addEventListener('click',function(){if(el.dataset.blk)openBlk(el.dataset.blk);else openB(el.dataset.ref)})});
+  var st=D.settings||{};
+  if(document.activeElement!==$('set-v'))$('set-v').value=st.vanaf||'';if(document.activeElement!==$('set-t'))$('set-t').value=st.tot||'';
+  $('set-info').textContent=st.updatedAt?'Laatst aangepast door '+st.door+' op '+fmtT(st.updatedAt)+'.':'Dit is de standaardinstelling.';
+  var bl=D.blocks.slice().sort(function(a,b){return a.start.localeCompare(b.start)});
+  $('blist2').innerHTML=bl.length?bl.map(function(x){return '<button class="card" data-blk="'+esc(x.id)+'"><div><div class="n">'+fmtD(x.start)+' t/m '+fmtD(minus1(x.end))+'</div><div class="m">'+esc(x.reden||'Geen reden ingevuld')+' · door '+esc(x.door||'')+'</div></div><div><span class="pill">Geblokkeerd</span></div></button>'}).join(''):'<div class="empty" style="padding:var(--space-lg) var(--space-sm)">Geen geblokkeerde periodes. Blokkeer een periode als de camper niet beschikbaar is, bijvoorbeeld voor onderhoud of eigen gebruik.</div>';
+  [].forEach.call($('blist2').children,function(el){if(el.dataset.blk)el.addEventListener('click',function(){openBlk(el.dataset.blk)})});
 }
+function openBlk(id){
+  var x=id?D.blocks.filter(function(b){return b.id===id})[0]:null;if(id&&!x)return;
+  openP('<button class="btn ghost" data-close>Sluiten</button><h2>'+(x?'Blokkade aanpassen':'Periode blokkeren')+'</h2><p style="color:var(--color-muted);margin:0">In deze periode kunnen bezoekers op de website geen startdatum kiezen. De reden zien alleen jullie.</p>'+
+   '<div class="row2"><div><label for="bk-s">Van</label><input type="date" id="bk-s" value="'+(x?esc(x.start):'')+'"></div><div><label for="bk-t">Tot en met</label><input type="date" id="bk-t" value="'+(x?esc(minus1(x.end)):'')+'"></div></div>'+
+   '<label for="bk-r">Reden (alleen voor jullie)</label><input id="bk-r" maxlength="200" value="'+(x?esc(x.reden):'')+'" placeholder="Bijvoorbeeld: onderhoud, eigen gebruik">'+
+   '<div class="err" id="bk-err" role="alert"></div><div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="bk-save">Opslaan</button>'+(x?'<button class="btn ghost" id="bk-del">Blokkade opheffen</button>':'')+'</div>'+
+   (x?'<p style="font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-lg)">Aangemaakt door '+esc(x.door)+' op '+fmtT(x.createdAt)+'.</p>':''));
+  $('bk-s').focus();
+  $('bk-save').addEventListener('click',function(){
+    var bt=$('bk-save');bt.disabled=true;$('bk-err').textContent='';
+    api('block-save',{id:x?x.id:undefined,start:$('bk-s').value,tot:$('bk-t').value,reden:$('bk-r').value}).then(function(r){D.blocks=D.blocks.filter(function(b){return b.id!==r.block.id}).concat([r.block]);renderC();closeP();toast('Periode geblokkeerd')}).catch(function(e){$('bk-err').textContent=e.message;bt.disabled=false});
+  });
+  if(x)$('bk-del').addEventListener('click',function(){
+    if(!confirm('Blokkade opheffen? De periode komt dan weer vrij op de website.'))return;
+    api('block-delete',{id:x.id}).then(function(){D.blocks=D.blocks.filter(function(b){return b.id!==x.id});renderC();closeP();toast('Blokkade opgeheven')}).catch(function(e){$('bk-err').textContent=e.message});
+  });
+}
+$('blk-add').addEventListener('click',function(){openBlk(null)});
+$('set-save').addEventListener('click',function(){
+  var bt=$('set-save');bt.disabled=true;$('set-err').textContent='';
+  api('settings-save',{vanaf:$('set-v').value,tot:$('set-t').value}).then(function(r){D.settings=r.settings;renderC();toast('Opgeslagen. De website gebruikt dit meteen.')}).catch(function(e){$('set-err').textContent=e.message}).then(function(){bt.disabled=false});
+});
 $('pm').addEventListener('click',function(){cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderC()});
 $('nm').addEventListener('click',function(){cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderC()});
 cm=new Date(2027,2,1);if(new Date()>cm)cm=new Date();

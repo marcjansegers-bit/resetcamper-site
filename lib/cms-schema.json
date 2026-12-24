@@ -931,6 +931,26 @@
   "opt": false
  },
  {
+  "key": "boeken.wanneer",
+  "label": "Uitleg bij stap 3 (Wanneer?)",
+  "type": "para",
+  "pages": [
+   "boeken"
+  ],
+  "group": "Aanmelden",
+  "opt": false
+ },
+ {
+  "key": "boeken.kalender",
+  "label": "Regel onder de kalender",
+  "type": "para",
+  "pages": [
+   "boeken"
+  ],
+  "group": "Aanmelden",
+  "opt": false
+ },
+ {
   "key": "nieuws.titel",
   "label": "Hou me op de hoogte: kop",
   "type": "text",

@@ -1134,7 +1134,7 @@
  },
  {
   "key": "foto.camper-meer",
-  "label": "Camper aan het meer",
+  "label": "Vuurtje aan het water (home bovenaan, camperpagina). Tip: vervang door een eigen foto van de camper",
   "type": "photo",
   "pages": [
    "camper",
@@ -1145,7 +1145,7 @@
  },
  {
   "key": "foto.camper-binnen",
-  "label": "Uitzicht vanuit de camper",
+  "label": "Thermosfles in de natuur (camperpagina bovenaan, home). Tip: vervang door een eigen foto van binnen in de camper",
   "type": "photo",
   "pages": [
    "camper",
@@ -1156,7 +1156,7 @@
  },
  {
   "key": "foto.drukte",
-  "label": "De drukte (mensen in beweging)",
+  "label": "De drukte (reizigers op een perron)",
   "type": "photo",
   "pages": [
    "hoe-het-werkt",
@@ -1167,7 +1167,7 @@
  },
  {
   "key": "foto.weg-op",
-  "label": "De weg op",
+  "label": "De weg op (bospad)",
   "type": "photo",
   "pages": [
    "hoe-het-werkt"
@@ -1177,7 +1177,7 @@
  },
  {
   "key": "foto.stilte",
-  "label": "De stilte (kaars en schrift)",
+  "label": "De stilte (schrift bij kaarslicht)",
   "type": "photo",
   "pages": [
    "hoe-het-werkt"
@@ -1198,7 +1198,7 @@
  },
  {
   "key": "foto.pad-huis",
-  "label": "Pad naar een huis",
+  "label": "Pad langs een sloot (over ons bovenaan)",
   "type": "photo",
   "pages": [
    "over-ons"
@@ -1228,7 +1228,7 @@
  },
  {
   "key": "foto.schaak",
-  "label": "Pilot: foto bovenaan",
+  "label": "Pilot: foto bovenaan (vrienden bij het kampvuur)",
   "type": "photo",
   "pages": [
    "pilot"

@@ -1,4 +1,4 @@
-/* De Resetcamper: shared page script (nav, sticky booking button, one reveal, old #links) */
+/* De Resetcamper: shared page script (nav, sticky booking button, old #links) */
 (function () {
   // Old links such as /#verhaal still land on the right page.
   var old = { verhaal: '/over-ons', pakket: '/camper', tracker: '/over-ons#resettracker', pilot: '/pilot', vragen: '/vragen', privacy: '/privacy', boeken: '/boeken' };
@@ -34,8 +34,4 @@
       .then(function () { btn.disabled = false; });
   });
 
-  var els = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: 0.12 });
-  els.forEach(function (e) { io.observe(e); });
 })();

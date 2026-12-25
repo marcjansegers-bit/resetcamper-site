@@ -1098,8 +1098,7 @@
   "type": "photo",
   "pages": [
    "camper",
-   "index",
-   "pilot"
+   "index"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1189,7 +1188,7 @@
  },
  {
   "key": "foto.schaak",
-  "label": "Schaakstukken bij een lamp",
+  "label": "Pilot: foto bovenaan",
   "type": "photo",
   "pages": [
    "pilot"

@@ -182,18 +182,32 @@ figcaption, .caption { margin-top: var(--space-sm); font-size: var(--text-sm); c
 .close .btn { background: var(--color-night); border-color: var(--color-night); color: var(--color-night-ink); }
 .close .btn:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
 .close :focus-visible { outline-color: var(--color-night); }
-.close .g12 { align-items: end; row-gap: var(--space-xl); }
+.close .g12 { align-items: center; row-gap: var(--space-xl); }
 .close h2 { grid-column: 1 / span 7; font-size: clamp(2.5rem, 4vw + 0.5rem, 4.5rem); line-height: 1.02; }
 .close .side { grid-column: 9 / span 4; }
 .close .side p { margin-bottom: var(--space-lg); color: var(--color-ink); font-size: var(--text-lead); line-height: 1.45; }
 
 /* ---------- subpage header ---------- */
-.phead > .container { padding-block: var(--space-2xl) var(--space-3xl); align-items: center; row-gap: var(--space-xl); }
-.phead .title { grid-column: 1 / span 7; }
+.phead > .container { padding-block: var(--space-2xl); align-items: center; row-gap: var(--space-xl); }
+.phead .title { grid-column: 1 / span 6; }
+.phead .title .actions { margin-top: var(--space-xl); }
 .phead h1 { font-size: clamp(3rem, 5vw + 0.75rem, 6rem); line-height: 0.98; }
 .phead .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 36ch; }
-.phead .photo { grid-column: 9 / span 4; aspect-ratio: 4 / 5; max-height: 520px; }
+.phead .photo { grid-column: 7 / span 6; aspect-ratio: 4 / 3; max-height: 480px; }
 .phead--plain .title { grid-column: 1 / span 9; }
+
+.phead + .sec { padding-top: var(--section-gap-s); }
+
+/* pilot: inleiding, titel links en tekst rechts */
+.intro .g12, .intro.sec > .g12 { row-gap: var(--space-lg); align-items: start; }
+.intro h2 { grid-column: 1 / span 5; }
+.intro .text { grid-column: 7 / span 6; }
+.intro .text .lead { color: var(--color-ink); }
+.intro .text p + p { margin-top: var(--space-md); color: var(--color-ink-2); }
+.mission.mission--pair li { font: 400 var(--text-lg)/1.4 var(--font-body); padding-left: var(--space-lg); position: relative; }
+.mission.mission--pair li::before { content: ""; position: absolute; left: 0; top: calc(var(--space-sm) + 0.6em); width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+.on-dark .mission h3, .on-dark.mission h3 { color: var(--color-night-ink); }
+.on-dark .mission li { border-top-color: var(--color-rule-dark); }
 
 /* verhaal */
 .prose p + p { margin-top: var(--space-md); }

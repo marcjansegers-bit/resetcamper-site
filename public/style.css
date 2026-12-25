@@ -8,6 +8,8 @@
 /* Hallmark · waive 78 · on boeken and privacy the h2s are form steps and legal questions under the page title · section-size heads would turn a short form and a short notice into a poster */
 /* Hallmark · waive 77 · the home closer is one sentence and one button on purpose · it is the single place the site asks, and mass would dilute the ask */
 /* Hallmark · waive 85 · the main content still ends on the pilot sign-up close; the news sign-up lives in the footer · the pilot is months away, so visitors not ready to sign up get a quieter way to stay in touch */
+/* Hallmark · finish-review: subagent · 7 findings · 7 resolved (double submit on /boeken, reservering vs aanvraag, repeated photos on /hoe-het-werkt and /pilot, rival footer CTAs on /boeken, close band baseline, date twice in the hero) · gap: sub-page heads share one composition, Hoe het werkt now type-only */
+/* Hallmark · polish (Dec 2026) · hero stays side by side on tablets and only fills the screen from 1200px · team shows no empty tiles without photos · footer tighter on phones · no arrow glued to the tracker link · copy de-duplicated across pages, every line listed in the PR */
 /* Hallmark · v3 · menu follows the visitor: hoe het werkt, camper, pilot 2027, over ons, vragen · the pilot named on every page and on the button */
 /* Hallmark · reworded "sta even stil", "het leven is mooi. en soms ook gewoon veel." and the numbered form heads "1wat voor reset?", "2met wie ga je?", "3wanneer?", "4wat wil je meenemen?" and "5jouw gegevens" into sentence case with the number set outside the head · 38iii named the number inside the head */
 /* Hallmark · reworded the lowercase heads to sentence case and tightened "ruimte maken, stap voor stap", "waarom een reset", "voor iedereen die even ruimte nodig heeft", "kijk even mee" and "we beginnen klein, met een pilot" into the new section heads · 54 and 67 named the labels they sat under */
@@ -86,7 +88,7 @@ strong, b { font-weight: 600; }
 @media (max-width: 22rem) { .nav .btn { padding: 0 var(--space-sm); } }
 
 /* ---------- home hero: Stage ---------- */
-.hero > .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; min-height: calc(100dvh - var(--nav-h)); padding-block: var(--space-2xl) var(--space-3xl); }
+.hero > .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--space-3xl); }
 .hero h1 { font-size: clamp(3.25rem, 9vw, 8.5rem); line-height: 0.92; max-width: 10ch; }
 .hero .lead { margin-top: var(--space-xl); max-width: 34ch; color: var(--color-ink-2); }
 .hero .actions { margin-top: var(--space-xl); }
@@ -99,13 +101,22 @@ strong, b { font-weight: 600; }
 .seal span { font-size: var(--text-sm); }
 .seal b { font: 400 1.25rem/1 var(--font-display); }
 @media (max-width: 60rem) {
-  .hero > .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; padding-block: var(--space-xl) var(--space-3xl); }
-  .arch { order: -1; justify-self: center; width: min(100%, 400px); }
+  /* tablet: head and arch stay side by side */
+  .hero > .container { gap: var(--space-xl); min-height: 0; padding-block: var(--space-xl) var(--space-3xl); }
+  .arch { justify-self: end; }
   .arch .photo { max-height: none; }
-  .seal { left: auto; right: calc(-1 * var(--space-xs)); bottom: var(--space-lg); width: 104px; }
+  .seal { left: calc(-1 * var(--space-lg)); bottom: var(--space-lg); width: 104px; }
   .seal b { font-size: 1.125rem; }
+}
+@media (max-width: 45rem) {
+  /* phone: the arch leads, aligned with the text below it */
+  .hero > .container { grid-template-columns: minmax(0, 1fr); }
+  .arch { order: -1; justify-self: start; width: min(100%, 400px); }
+  .seal { left: auto; right: calc(-1 * var(--space-xs)); }
   .hero h1 { max-width: none; }
 }
+
+@media (min-width: 75rem) { .hero > .container { min-height: min(calc(100dvh - var(--nav-h)), 820px); } }
 
 /* ---------- photographs ---------- */
 .photo { position: relative; overflow: hidden; margin: 0; border-radius: var(--radius-card); background: var(--color-paper-3); }
@@ -182,7 +193,7 @@ figcaption, .caption { margin-top: var(--space-sm); font-size: var(--text-sm); c
 .timeline-wrap .actions { margin-top: var(--space-2xl); }
 
 /* close */
-.close .g12 { align-items: end; row-gap: var(--space-xl); }
+.close .g12 { align-items: last baseline; row-gap: var(--space-xl); }
 .close h2 { grid-column: 1 / span 7; font-size: clamp(2.5rem, 4vw + 0.5rem, 4.5rem); line-height: 1.02; }
 .close .side { grid-column: 9 / span 4; }
 .close .side p { margin-bottom: var(--space-lg); color: var(--color-ink-2); }
@@ -375,6 +386,10 @@ textarea.field { min-height: 120px; resize: vertical; }
 @media (max-width: 40rem) {
   .stickycta.on { display: flex; position: fixed; left: var(--space-md); right: var(--space-md); bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); z-index: var(--z-sticky); }
   .foot { padding-bottom: calc(var(--space-3xl) + env(safe-area-inset-bottom)); }
+  .foot .logo { width: 140px; }
+  .foot .mast p { font-size: var(--text-lg); }
+  .foot nav ul { columns: 2; column-gap: var(--space-lg); }
+  .foot nav li { break-inside: avoid; }
 }
 
 /* ---------- one reveal, visible without script ---------- */
@@ -406,6 +421,7 @@ textarea.field { min-height: 120px; resize: vertical; }
   .faq .head { position: static; }
   .bwrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .sum { position: static; }
+  .sum > .btn { display: none; }
   .duo .photo:last-child { display: none; }
 }
 @media (max-width: 40rem) {
@@ -428,18 +444,18 @@ textarea.field { min-height: 120px; resize: vertical; }
 .foot .tracker-text p { margin-top: var(--space-sm); max-width: 44ch; color: var(--color-night-muted); }
 .foot .tracker-go { grid-column: 7 / span 6; }
 .foot .tracker-go a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-night-ink); border-radius: var(--radius-input); color: var(--color-night-ink); font: 600 var(--text-md)/1 var(--font-body); }
-.foot .tracker-go a::after { content: "\2192"; margin-left: var(--space-xs); }
 .foot .tracker-go a:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .foot .socials { margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
 @media (max-width: 60rem) { .foot .tracker-text, .foot .tracker-go { grid-column: 1 / -1; } }
 
 /* over ons: de mensen achter de Resetcamper */
 .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.person { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-xl); align-items: end; }
+.person { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; column-gap: var(--space-xl); align-content: start; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+.person:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+.person-photo:not(:has(img)) { display: none; }
 .person-photo { grid-row: 1 / span 2; aspect-ratio: 4 / 5; }
-.person-photo:not(:has(img))::before { content: attr(data-initial); position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(3rem, 6vw, 5rem)/1 var(--font-display); color: var(--color-muted); }
-.person h3 { align-self: end; font-size: var(--text-2xl); }
-.person p { align-self: start; margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 36ch; }
+.person h3 { font-size: var(--text-2xl); }
+.person p { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 48ch; }
 @media (max-width: 60rem) {
   .team { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
 }

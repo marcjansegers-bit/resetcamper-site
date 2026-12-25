@@ -1097,7 +1097,6 @@
   "label": "Camper aan het meer",
   "type": "photo",
   "pages": [
-   "camper",
    "index",
    "pilot"
   ],
@@ -1109,8 +1108,8 @@
   "label": "Uitzicht vanuit de camper",
   "type": "photo",
   "pages": [
-   "camper",
-   "index"
+   "index",
+   "camper"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1131,7 +1130,8 @@
   "label": "De weg op",
   "type": "photo",
   "pages": [
-   "hoe-het-werkt"
+   "hoe-het-werkt",
+   "camper"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1141,7 +1141,8 @@
   "label": "De stilte (kaars en schrift)",
   "type": "photo",
   "pages": [
-   "hoe-het-werkt"
+   "hoe-het-werkt",
+   "pilot"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1186,15 +1187,5 @@
   ],
   "group": "Foto’s",
   "opt": true
- },
- {
-  "key": "foto.schaak",
-  "label": "Schaakstukken bij een lamp",
-  "type": "photo",
-  "pages": [
-   "pilot"
-  ],
-  "group": "Foto’s",
-  "opt": false
  }
 ]

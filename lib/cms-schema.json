@@ -652,7 +652,7 @@
  },
  {
   "key": "pilot.kosten",
-  "label": "Kosten",
+  "label": "Stap 2 (contact): tekst over kosten",
   "type": "para",
   "pages": [
    "pilot"
@@ -661,8 +661,48 @@
   "opt": false
  },
  {
+  "key": "pilot.route1_wanneer",
+  "label": "Zo loopt het jaar, stap 1: wanneer",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.route1_titel",
+  "label": "Zo loopt het jaar, stap 1: kop",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.route2_wanneer",
+  "label": "Zo loopt het jaar, stap 2: wanneer",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.route2_titel",
+  "label": "Zo loopt het jaar, stap 2: kop",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
   "key": "pilot.betalen",
-  "label": "Betalen",
+  "label": "Stap 1 (aanmelden): tekst over betalen",
   "type": "para",
   "pages": [
    "pilot"
@@ -672,7 +712,7 @@
  },
  {
   "key": "pilot.contact",
-  "label": "Contact",
+  "label": "Stap 2 (contact): tekst",
   "type": "para",
   "pages": [
    "pilot"

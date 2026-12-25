@@ -48,6 +48,12 @@
 <section class="sec statement" aria-label="Waarom een reset"><div class="container g12">
 <h2 data-cms="home.stelling">Het leven is mooi.<br>En soms gewoon veel.</h2>
 <p data-cms="home.stelling_tekst">De Resetcamper is een plek om even uit de ratrace te stappen. Om te vertragen, te praten en stil te worden.</p>
+<form class="reken" id="reken" aria-labelledby="reken-vraag">
+<label id="reken-vraag" for="reken-uren" data-cms="home.reken_vraag">Hoeveel uur per dag kijk jij op je telefoon?</label>
+<div class="reken-row"><input type="range" id="reken-uren" min="0.5" max="8" step="0.5" value="3" aria-describedby="reken-uit"><output id="reken-uur" for="reken-uren">3 uur</output></div>
+<p class="reken-uit" id="reken-uit" aria-live="polite">Dat is ongeveer <b>46 volle dagen</b> per jaar.</p>
+<p class="reken-noot" data-cms="home.reken_noot" data-cms-opt>Een reset begint met de telefoonkluis.</p>
+</form>
 </div></section>
 <section class="sec--s on-dark" aria-label="Wat een reset brengt"><div class="container">
 <ul class="trio">
@@ -70,6 +76,11 @@
 <div class="actions"><a class="btn btn--quiet" href="/camper">Bekijk de camper</a></div>
 </div>
 <div class="media"><figure class="photo"><img data-cms-img="foto.camper-binnen" loading="lazy" src="/img/9-camper-binnen.jpg" alt="Een thermosfles en bekers op een boomstam in de open natuur" width="1600" height="1067"></figure></div>
+</div></section>
+
+<section class="sec on-heath tr-home" aria-labelledby="tr-home-titel"><div class="container g12">
+<div class="tr-home-text"><h2 id="tr-home-titel" data-cms="home.tracker_titel">Waar sta jij nu?</h2><p class="lead" data-cms="home.tracker_tekst">De Resettracker laat in ongeveer tien minuten zien hoe het met je gaat: fysiek, mentaal, sociaal en geestelijk. Je ziet je uitslag meteen, met een eigen resetplan.</p></div>
+<p class="tr-home-go" data-cms="tracker.link"><a href="https://resettracker.vercel.app">Doe de Resettracker</a></p>
 </div></section>
 
 <section class="sec route-wrap"><div class="container route-grid">
@@ -100,10 +111,6 @@
 <div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" id="s-web" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="signup-msg" id="s-msg" role="status"></p>
 </form>
-</div>
-<div class="tracker" id="resettracker-test">
-<div class="tracker-text"><h2 data-cms="tracker.titel">Waar sta jij nu?</h2><p data-cms="tracker.tekst">Doe de Resettracker: 40 korte uitspraken over fysiek, mentaal, sociaal en geestelijk, in ongeveer 10 minuten. Je ziet je uitslag meteen, met een eigen resetplan.</p></div>
-<p class="tracker-go" data-cms="tracker.link"><a href="https://resettracker.vercel.app">Doe de Resettracker</a></p>
 </div>
 <p class="fine">Je gegevens gebruiken we alleen voor je aanvraag en, als je dat wilt, voor ons nieuws. <a href="/privacy">Privacy</a></p>
 </div></footer>

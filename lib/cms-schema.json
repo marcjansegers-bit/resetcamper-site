@@ -50,6 +50,26 @@
   "opt": false
  },
  {
+  "key": "home.reken_vraag",
+  "label": "Schermtijd-rekenaar: vraag",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.reken_noot",
+  "label": "Schermtijd-rekenaar: zin eronder",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": true
+ },
+ {
   "key": "home.thema1",
   "label": "Thema 1: woord",
   "type": "text",
@@ -142,6 +162,26 @@
  {
   "key": "home.camper_lead",
   "label": "Camper: zin eronder",
+  "type": "para",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.tracker_titel",
+  "label": "Resettracker: kop",
+  "type": "text",
+  "pages": [
+   "index"
+  ],
+  "group": "Home",
+  "opt": false
+ },
+ {
+  "key": "home.tracker_tekst",
+  "label": "Resettracker: tekst",
   "type": "para",
   "pages": [
    "index"
@@ -721,6 +761,26 @@
   "opt": false
  },
  {
+  "key": "pilot.vragen_titel",
+  "label": "Goed om te weten: kop",
+  "type": "text",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
+  "key": "pilot.vragen_kort",
+  "label": "Goed om te weten: vragen",
+  "type": "faq",
+  "pages": [
+   "pilot"
+  ],
+  "group": "Pilot 2027",
+  "opt": false
+ },
+ {
   "key": "pilot.slot_titel",
   "label": "Afsluiter: kop",
   "type": "text",
@@ -1069,7 +1129,6 @@
   "label": "Resettracker onderaan: kop",
   "type": "text",
   "pages": [
-   "index",
    "hoe-het-werkt",
    "camper",
    "pilot",
@@ -1086,7 +1145,6 @@
   "label": "Resettracker onderaan: tekst",
   "type": "para",
   "pages": [
-   "index",
    "hoe-het-werkt",
    "camper",
    "pilot",

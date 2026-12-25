@@ -34,4 +34,19 @@
       .then(function () { btn.disabled = false; });
   });
 
+  // Schermtijd-rekenaar op de home: uren per dag naar volle dagen per jaar.
+  var rk = document.getElementById('reken');
+  if (rk) {
+    var ru = document.getElementById('reken-uren'), ro = document.getElementById('reken-uur'), rt = document.getElementById('reken-uit');
+    rk.addEventListener('submit', function (e) { e.preventDefault(); });
+    var fmt = function (n) { return String(n).replace('.', ','); };
+    var sync = function () {
+      var u = Number(ru.value), d = Math.round(u * 365 / 24);
+      ro.textContent = fmt(u) + ' uur';
+      ru.setAttribute('aria-valuetext', fmt(u) + ' uur per dag');
+      rt.innerHTML = 'Dat is ongeveer <b>' + d + ' volle ' + (d === 1 ? 'dag' : 'dagen') + '</b> per jaar.';
+    };
+    ru.addEventListener('input', sync); sync();
+  }
+
 })();

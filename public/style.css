@@ -329,10 +329,11 @@ textarea.field { min-height: 120px; resize: vertical; }
 .sum .small { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-night-muted); }
 .msg { min-height: 1lh; margin-top: var(--space-sm); color: var(--color-accent-2); }
 .msg a { color: inherit; }
-.thanks { max-width: 40rem; margin: var(--space-2xl) 0 var(--section-gap); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.thanks { scroll-margin-top: 6rem; max-width: 40rem; margin: var(--space-2xl) 0 var(--section-gap); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
 .thanks h2 { font-size: var(--text-section); }
 .thanks .ref { display: inline-block; margin: var(--space-lg) 0; padding: var(--space-xs) var(--space-md); border: 1px dashed var(--color-muted); border-radius: var(--radius-card); font-weight: 600; font-variant-numeric: tabular-nums; }
 .thanks p { color: var(--color-ink-2); }
+.thanks .t-tracker { margin-top: var(--space-lg); }
 .thanks .actions { margin-top: var(--space-xl); }
 .thanks:focus { outline: none; }
 .nowrap, .faq details a { white-space: nowrap; }

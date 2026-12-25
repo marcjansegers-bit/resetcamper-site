@@ -113,10 +113,13 @@
     }
     try{
       $('msg').textContent='';
-      $('t-naam').textContent=naam;$('t-ref').textContent='Referentie '+ref;
-      if(mailed){$('t-ref').insertAdjacentHTML('afterend','<p>We hebben je een bevestiging gemaild op '+email.replace(/[<>&"]/g,'')+'. Staat hij er niet? Kijk even in je spam.</p>')}
-      $('t-sum').textContent=(rec.duur+' '+rec.wie).toLowerCase();
-      f.hidden=true;$('thanks').hidden=false;window.scrollTo(0,0);$('thanks').focus({preventScroll:true});
+      $('t-naam').textContent=naam.split(/\s+/)[0];$('t-ref').textContent='Referentie '+ref;
+      // Alleen een mail beloven als die echt verstuurd is (zonder SMTP-instellingen gaat er geen mail uit).
+      if(mailed)$('t-mail').textContent='We hebben je een bevestiging gemaild op '+email+'. Staat hij er niet? Kijk even in je spam.';
+      // Zo leest het als een zin tegen de bezoeker: "een weekend met je partner" in plaats van "met mijn partner".
+      var WIE={'Alleen':'alleen','Met mijn partner':'met je partner','Met vrienden of vriendinnen':'met vrienden of vriendinnen','Ouder en kind':'als ouder en kind'};
+      $('t-sum').textContent=rec.duur.toLowerCase()+' '+(WIE[rec.wie]||rec.wie.toLowerCase());
+      f.hidden=true;$('thanks').hidden=false;$('thanks').scrollIntoView({block:'start'});$('thanks').focus({preventScroll:true});
     }catch(err){}
   });
 })();

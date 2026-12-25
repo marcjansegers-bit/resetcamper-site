@@ -253,7 +253,7 @@ function openB(ref){
    '<div class="row2"><div><label for="d-a">Startdatum</label><input type="date" id="d-a" value="'+esc(b.startdatum)+'"></div><div><label for="d-e">Einddatum</label><input type="date" id="d-e" value="'+esc(b.einddatum)+'"></div></div>'+
    '<label for="d-n">Notities (alleen voor jullie)</label><textarea id="d-n">'+esc(b.notities)+'</textarea>'+
    '<div class="err" id="d-err" role="alert"></div>'+
-   '<div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="d-save">Opslaan</button><button class="btn ghost" id="d-mail">Ontvangstbevestiging opnieuw sturen</button><button class="btn ghost" id="d-cust">Naar klant</button></div>'+
+   '<div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm)"><button class="btn dark" id="d-save">Opslaan</button>'+(D.mail?'<button class="btn ghost" id="d-mail">'+(b.mail&&b.mail.bevestiging?'Ontvangstbevestiging opnieuw sturen':'Ontvangstbevestiging sturen')+'</button>':'')+'<button class="btn ghost" id="d-cust">Naar klant</button></div>'+
    '<h3 class="sub">Geschiedenis</h3><div class="hist">'+hist+'</div>');
   $('d-save').addEventListener('click',function(){
     $('d-save').disabled=true;$('d-err').textContent='';
@@ -261,8 +261,8 @@ function openB(ref){
     if($('d-e').value)body.einddatum=$('d-e').value;
     api('booking',body).then(function(r){var i=D.bookings.findIndex(function(x){return x.ref===b.ref});D.bookings[i]=r.booking;render();toast('Opgeslagen');openB(b.ref)}).catch(function(e){$('d-err').textContent=e.message;if(e.status===409||e.status===400)$('d-s').value=b.status}).then(function(){var s=$('d-save');if(s)s.disabled=false});
   });
-  $('d-mail').addEventListener('click',function(){
-    if(!confirm('Bevestigingsmail opnieuw sturen naar '+c.email+'?'))return;
+  if($('d-mail'))$('d-mail').addEventListener('click',function(){
+    if(!confirm('Ontvangstbevestiging sturen naar '+c.email+'?'))return;
     api('mail',{ref:b.ref}).then(function(){toast('Mail verstuurd');load().then(function(){openB(b.ref)})}).catch(function(e){$('d-err').textContent=e.message});
   });
   $('d-cust').addEventListener('click',function(){openK(c.id)});

@@ -448,3 +448,6 @@ textarea.field { min-height: 120px; resize: vertical; }
   .person-photo { grid-row: auto; max-width: 260px; }
   .person p { margin-top: 0; }
 }
+
+/* voorlopige afspraken: duidelijk zichtbaar, rustig van toon */
+.faq-note { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }

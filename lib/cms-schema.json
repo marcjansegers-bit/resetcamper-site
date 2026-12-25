@@ -941,6 +941,16 @@
   "opt": false
  },
  {
+  "key": "vragen.voorlopig",
+  "label": "Vragen over de camper: waarschuwing dat de afspraken voorlopig zijn (leeg = niet tonen)",
+  "type": "para",
+  "pages": [
+   "vragen"
+  ],
+  "group": "Vragen",
+  "opt": true
+ },
+ {
   "key": "vragen.camper",
   "label": "Vragen over de camper",
   "type": "faq",

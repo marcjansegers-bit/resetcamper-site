@@ -41,7 +41,7 @@
     function render(){
       var du=radio('duur'),sel=$('start').value,selEnd=sel&&du?endOf(sel,du):sel;
       var y=cur.getUTCFullYear(),m=cur.getUTCMonth();
-      $('kal-title').textContent=MN[m]+' '+y;
+      $('kal-title').textContent=MN[m]+' '+y;$('kal').classList.toggle('wacht',!du);
       var first=lo().slice(0,7),last=A.tot.slice(0,7),ym=iso(y,m,1).slice(0,7);
       $('kal-prev').disabled=ym<=first;$('kal-next').disabled=ym>=last;
       var h=['ma','di','wo','do','vr','za','zo'].map(function(d){return '<div class="kal-dn" aria-hidden="true">'+d+'</div>'}).join('');

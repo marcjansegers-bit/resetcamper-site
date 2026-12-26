@@ -1,3 +1,8 @@
+/* Hallmark · check · built: the project (brand: pine green, mustard, Young Serif, Hanken Grotesk) · redesign: polish · posture: committed (pine field, mustard heads) · job: book (sign up for the pilot) · heads: Stage (/, /hoe-het-werkt), Banner (/pilot), Mirror (/camper), Strip (/over-ons), Index (/vragen), Plain (/boeken, /privacy: the form and the notice carry the page) */
+/* Hallmark · finish-review: subagent · 5 findings · 4 resolved, 1 partial (Over ons: Resettracker block removed from the faith section; paragraph sizes kept) · gap: founders' portraits and one real camper photo are the owners' to add */
+/* Hallmark · waive 23 · the logo is mustard on pine green, and every page head sets its title in that mustard on the green field · the accent is the brand's own pairing, not a highlight, and it stays in the head */
+/* Hallmark · waive 85 · every page's main content ends on the pilot sign-up close; the news sign-up and the Resettracker live in the footer · the pilot is months away, so visitors not ready to sign up get a quieter way to stay in touch, and /boeken itself has no footer sign-ups */
+/* Hallmark · waive 71 · the route and timeline items open with their date, set tight to the head it dates · the date and the head read as one unit, the gap below is the step to the next item */
 /* De Resetcamper · papier van mist, dennengroen en de mosterd van het logo · koppen in Young Serif, tekst in Hanken Grotesk */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -76,7 +81,7 @@ strong, b { font-weight: 600; }
 /* ---------- home: dezelfde groene kop, iets hoger en groter ---------- */
 .kop--home > .container { min-height: min(calc(100dvh - var(--nav-h)), 720px); }
 .kop--home h1 { font-size: clamp(3.5rem, 7.6vw, 7.5rem); max-width: 9ch; }
-.kop--home .note { padding-left: var(--space-sm); border-left: 3px solid var(--color-accent); }
+.kop--home .note { color: var(--color-night-muted); }
 @media (max-width: 60rem) { .kop--home h1 { max-width: 11ch; } }
 
 /* ---------- photographs ---------- */
@@ -376,6 +381,9 @@ textarea.field { min-height: 120px; resize: vertical; }
 @media (max-width: 40rem) {
   .stickycta.on { display: flex; position: fixed; left: var(--space-md); right: var(--space-md); bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); z-index: var(--z-sticky); }
   .foot { padding-bottom: calc(var(--space-3xl) + env(safe-area-inset-bottom)); }
+  .foot .logo { width: 140px; }
+  .foot nav ul { columns: 2; column-gap: var(--space-lg); }
+  .foot nav li { break-inside: avoid; }
 }
 
 /* ---------- stacking under 60rem ---------- */
@@ -400,6 +408,9 @@ textarea.field { min-height: 120px; resize: vertical; }
   .faq .head { position: static; }
   .bwrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .sum { position: static; }
+  .sum > .btn { display: none; }
+  .sum > dl, .sum > dl + hr { display: none; }
+  .sum > dl + hr + .k { margin-top: var(--space-lg); }
   .duo .photo:last-child { display: none; }
 }
 @media (max-width: 40rem) {
@@ -433,6 +444,10 @@ textarea.field { min-height: 120px; resize: vertical; }
 .person-photo:not(:has(img))::before { content: attr(data-initial); position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(3rem, 6vw, 5rem)/1 var(--font-display); color: var(--color-muted); }
 .person h3 { align-self: end; font-size: var(--text-2xl); }
 .person p { align-self: start; margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 36ch; }
+/* without a photo the initial stays a small tile, as on phones; names line up at the top */
+.person:not(:has(img)) { grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-2xs) var(--space-lg); align-items: start; }
+.person:not(:has(img)) h3 { align-self: start; }
+.person:not(:has(img)) .person-photo::before { font-size: 3rem; }
 @media (max-width: 60rem) {
   .team { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
 }
@@ -440,6 +455,7 @@ textarea.field { min-height: 120px; resize: vertical; }
   .person { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); align-items: start; }
   .person-photo { grid-row: 1 / span 2; }
   .person-photo:not(:has(img))::before { font-size: 2.5rem; }
+  .person:not(:has(img)) { grid-template-columns: 96px minmax(0, 1fr); }
   .person p { margin-top: 0; }
 }
 
@@ -499,6 +515,35 @@ textarea.field { min-height: 120px; resize: vertical; }
 @media (max-width: 60rem) { .kop--plain .kop-text { padding-block: var(--space-xl); } }
 .kop h1 { color: var(--color-accent); }
 .kop .note { margin-top: var(--space-md); color: var(--color-night-muted); }
+
+/* ---------- page heads: one system, a composition per page ---------- */
+/* banner (Pilot 2027): the photograph first across the page, the head below it, lead and action beside the head */
+.kop--banner > .container, .kop--strip > .container { grid-template-columns: minmax(0, 1fr); row-gap: 0; min-height: 0; }
+.kop--banner .kop-text, .kop--strip .kop-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); align-items: end; }
+.kop--banner .kop-side .lead, .kop--strip .kop-side .lead { margin-top: 0; }
+.kop--banner .kop-photo, .kop--strip .kop-photo { margin: 0 calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); min-height: 0; aspect-ratio: 21 / 7; }
+.kop--banner .kop-photo { order: -1; }
+.kop--banner .kop-text { padding-block: var(--space-2xl) var(--space-2xl); }
+/* strip (Over ons): the words first, the photograph as a band below them */
+.kop--strip .kop-text { padding-block: var(--space-3xl) var(--space-2xl); }
+.kop--strip .kop-photo { aspect-ratio: 21 / 6; }
+/* mirror (De camper): the photograph on the left, the words on the right */
+.kop--mirror .kop-photo { order: -1; margin: 0 0 0 calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); }
+/* index (Vragen): the three subjects beside the head */
+.kop--index .kop-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); align-items: end; }
+.kop-index ul { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule-dark); }
+.kop-index li { border-bottom: var(--rule-hair) solid var(--color-rule-dark); }
+.kop-index a { display: block; padding: var(--space-sm) 0; color: var(--color-night-ink); font: 400 var(--text-lg)/1.3 var(--font-display); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.kop-index a:hover { color: var(--color-accent); }
+.kop-index a:active { color: var(--color-accent-2); }
+.faq h2[id] { scroll-margin-top: calc(var(--nav-h) + var(--space-lg)); }
+@media (max-width: 60rem) {
+  .kop--banner .kop-text, .kop--strip .kop-text, .kop--index .kop-text { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .kop--banner .kop-photo, .kop--strip .kop-photo { margin: 0; aspect-ratio: 16 / 9; }
+  .kop--strip .kop-photo { order: 0; }
+  .kop--strip .kop-text { padding-block: var(--space-2xl) var(--space-xl); }
+  .kop--mirror .kop-photo { margin: 0; }
+}
 .route--plain li { padding-top: 0; }
 .route-wrap .route h3 + p { margin-top: var(--space-xs); }
 .route-head .actions { margin-top: var(--space-lg); }

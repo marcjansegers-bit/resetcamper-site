@@ -71,7 +71,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .kv dt{color:var(--color-muted);font-size:var(--text-sm);padding-top:2px}.kv dd{margin:0;word-break:break-word}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)}
 .hist{font-size:var(--text-sm);color:var(--color-muted);border-left:2px solid var(--color-rule);padding-left:var(--space-sm);margin:var(--space-xs) 0}
-.hist div{margin:var(--space-xs) 0}
+.hist div{margin:var(--space-xs) 0}.hist .t{display:block;font-size:var(--text-xs);color:var(--color-muted)}
 .cal-h{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)}.cal-h h2{font-size:var(--text-2xl);flex:1}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .dn{font-size:var(--text-xs);color:var(--color-muted);text-align:center;padding:var(--space-2xs) 0}
@@ -113,6 +113,7 @@ label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--color-i
 .savebar span{font-size:var(--text-sm);color:var(--color-muted)}
 @media(max-width:860px){.cms{grid-template-columns:1fr}.cms-nav{position:static;grid-template-columns:repeat(2,1fr);column-gap:var(--space-md)}}
 @media(max-width:760px){.set{grid-template-columns:1fr 1fr}.set .btn{grid-column:1/-1}.wrap{padding:var(--space-lg) var(--space-md) var(--space-2xl)}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.card{grid-template-columns:1fr}.cal .d{min-height:62px;padding:3px}.cal .e{font-size:0;height:8px;padding:0}.row2{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.top .who{display:none}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-md);overflow:visible}.tabs button{text-align:left;padding:var(--space-sm) 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -232,7 +233,7 @@ function renderB(){
     return !q||(c.naam+' '+c.email+' '+b.ref).toLowerCase().indexOf(q)>-1;
   });
   $('blist').innerHTML=rows.length?rows.map(function(b){var c=cust(b.customerId);
-    return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(c.naam)+'</div><div class="m">'+esc(b.duur)+' · '+esc(b.wie)+' · '+esc(when(b))+'</div><div class="m">'+esc(b.ref)+' · '+fmtT(b.createdAt)+(b.toegewezen?' · '+esc(nm(b.toegewezen)):'')+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status]||b.status)+'</span></div></button>'}).join(''):'<div class="empty">Nog geen aanmeldingen. Zodra iemand zich aanmeldt voor de pilot, verschijnt de aanmelding hier.</div>';
+    return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(c.naam)+'</div><div class="m">'+esc(b.duur)+', '+esc(b.wie)+', '+esc(when(b))+'</div><div class="m">'+esc(b.ref)+', '+fmtT(b.createdAt)+(b.toegewezen?', '+esc(nm(b.toegewezen)):'')+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status]||b.status)+'</span></div></button>'}).join(''):'<div class="empty">Nog geen aanmeldingen. Zodra iemand zich aanmeldt voor de pilot, verschijnt de aanmelding hier.</div>';
   [].forEach.call($('blist').children,function(el){if(el.dataset.ref)el.addEventListener('click',function(){openB(el.dataset.ref)})});
 }
 ['q','fs','fw'].forEach(function(i){$(i).addEventListener('input',renderB)});
@@ -245,7 +246,7 @@ function openB(ref){
   var b=D.bookings.filter(function(x){return x.ref===ref})[0];if(!b)return;var c=cust(b.customerId);
   var so=Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(b.status===k?' selected':'')+'>'+ST[k]+'</option>'}).join('');
   var uo='<option value="">Niemand</option>'+D.users.map(function(u){return '<option value="'+esc(u.id)+'"'+(b.toegewezen===u.id?' selected':'')+'>'+esc(u.naam)+'</option>'}).join('');
-  var hist=(b.historie||[]).slice().reverse().map(function(h){return '<div>'+fmtT(h.op)+' · '+esc(h.wat)+(h.door?' ('+esc(h.door)+')':'')+'</div>'}).join('');
+  var hist=(b.historie||[]).slice().reverse().map(function(h){return '<div><span class="t">'+fmtT(h.op)+'</span> '+esc(h.wat)+(h.door?' ('+esc(h.door)+')':'')+'</div>'}).join('');
   openP('<button class="btn ghost" data-close>Sluiten</button>'+
    '<h2>'+esc(c.naam)+'</h2><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span> <span style="color:var(--color-muted);font-size:var(--text-sm)">'+esc(b.ref)+'</span>'+
    '<dl class="kv"><dt>E-mail</dt><dd><a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></dd><dt>Telefoon</dt><dd>'+(c.tel?'<a href="tel:'+esc(c.tel)+'">'+esc(c.tel)+'</a>':'-')+'</dd><dt>Reset</dt><dd>'+esc(b.duur)+'</dd><dt>Met wie</dt><dd>'+esc(b.wie)+' ('+esc(b.aantal)+')</dd><dt>Wanneer</dt><dd>'+esc(when(b))+'</dd><dt>Extra</dt><dd>'+(b.extras&&b.extras.length?esc(b.extras.join(', ')):'-')+'</dd><dt>Bericht</dt><dd>'+(esc(b.bericht)||'-')+'</dd><dt>Mails</dt><dd>'+(b.mail&&b.mail.bevestiging?'Ontvangstbevestiging verstuurd':'Nog geen ontvangstbevestiging verstuurd')+(b.mail&&b.mail.reservering?'<br>Reservering bevestigd per mail op '+fmtT(b.mail.reservering):'')+'</dd></dl>'+resBox(b,c)+
@@ -300,7 +301,7 @@ function renderK(){
     if(f==='aanmelding'&&!nB(c))return false;if(f==='nieuws'&&!c.nieuwsbrief)return false;if(f==='interesselijst'&&(c.bron!=='interesselijst'||nB(c)))return false;if(f==='handmatig'&&c.bron!=='handmatig')return false;
     return !q||((c.naam||'')+' '+c.email+' '+(c.tel||'')).toLowerCase().indexOf(q)>-1});
   $('klist').innerHTML=rows.length?rows.map(function(c){var n=nB(c);
-    return '<button class="card" data-id="'+esc(c.id)+'"><div><div class="n">'+esc(cname(c))+'</div><div class="m">'+(c.naam?esc(c.email):'')+(c.tel?(c.naam?' · ':'')+esc(c.tel):'')+(c.naam||c.tel?' · ':'')+n+' '+(n===1?'aanmelding':'aanmeldingen')+'</div></div><div class="tags">'+tags(c)+'</div></button>'}).join(''):'<div class="empty">'+(D.customers.length?'Geen contacten gevonden.':'Nog geen contacten. Ze verschijnen hier als iemand zich aanmeldt of inschrijft, of als je zelf een contact toevoegt.')+'</div>';
+    return '<button class="card" data-id="'+esc(c.id)+'"><div><div class="n">'+esc(cname(c))+'</div><div class="m">'+(c.naam?esc(c.email):'')+(c.tel?(c.naam?', ':'')+esc(c.tel):'')+(c.naam||c.tel?', ':'')+n+' '+(n===1?'aanmelding':'aanmeldingen')+'</div></div><div class="tags">'+tags(c)+'</div></button>'}).join(''):'<div class="empty">'+(D.customers.length?'Geen contacten gevonden.':'Nog geen contacten. Ze verschijnen hier als iemand zich aanmeldt of inschrijft, of als je zelf een contact toevoegt.')+'</div>';
   [].forEach.call($('klist').children,function(el){if(el.dataset.id)el.addEventListener('click',function(){openK(el.dataset.id)})});
 }
 $('fk').addEventListener('input',renderK);
@@ -314,7 +315,7 @@ function openK(id){
    '<label class="chkrow"><input type="checkbox" id="k-nb"'+(c.nieuwsbrief?' checked':'')+'> <span>Wil nieuws ontvangen. Zet dit alleen aan als deze persoon daar toestemming voor heeft gegeven.</span></label>'+
    '<label for="k-o">Notities (alleen voor jullie)</label><textarea id="k-o">'+esc(c.notities)+'</textarea>'+(c.notitiesDoor?'<div style="font-size:var(--text-xs);color:var(--color-muted)">Laatst bijgewerkt door '+esc(c.notitiesDoor)+'</div>':'')+
    '<div class="err" id="k-err" role="alert"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn dark" id="k-save">Opslaan</button></div>'+
-   '<h3 class="sub">Aanmeldingen</h3><div class="list">'+(bs.length?'':'<p class="m" style="color:var(--color-muted)">Nog geen aanmeldingen.</p>')+bs.map(function(b){return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(b.duur)+'</div><div class="m">'+esc(when(b))+' · '+esc(b.ref)+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span></div></button>'}).join('')+'</div>'+
+   '<h3 class="sub">Aanmeldingen</h3><div class="list">'+(bs.length?'':'<p class="m" style="color:var(--color-muted)">Nog geen aanmeldingen.</p>')+bs.map(function(b){return '<button class="card" data-ref="'+esc(b.ref)+'"><div><div class="n">'+esc(b.duur)+'</div><div class="m">'+esc(when(b))+', '+esc(b.ref)+'</div></div><div><span class="pill '+esc(b.status)+'">'+esc(ST[b.status])+'</span></div></button>'}).join('')+'</div>'+
    '<div class="note" style="margin-top:var(--space-xl)"><strong>Gegevens verwijderen (AVG).</strong> Wil deze persoon dat de gegevens weg zijn? Dit verwijdert het contact en alle aanmeldingen. Het kan niet ongedaan worden gemaakt.<div style="margin-top:var(--space-sm)"><button class="btn red" id="k-del">Contact en aanmeldingen verwijderen</button></div></div>');
   [].forEach.call($('sheet').querySelectorAll('.card[data-ref]'),function(el){el.addEventListener('click',function(){openB(el.dataset.ref)})});
   $('k-save').addEventListener('click',function(){api('customer',{id:id,naam:$('k-n').value,tel:$('k-t').value,notities:$('k-o').value,nieuwsbrief:$('k-nb').checked}).then(function(r){var i=D.customers.findIndex(function(x){return x.id===id});D.customers[i]=r.customer;render();toast('Opgeslagen');openK(id)}).catch(function(e){$('k-err').textContent=e.message})});
@@ -360,7 +361,7 @@ function renderC(){
   if(document.activeElement!==$('set-v'))$('set-v').value=st.vanaf||'';if(document.activeElement!==$('set-t'))$('set-t').value=st.tot||'';
   $('set-info').textContent=st.updatedAt?'Laatst aangepast door '+st.door+' op '+fmtT(st.updatedAt)+'.':'Dit is de standaardinstelling.';
   var bl=D.blocks.slice().sort(function(a,b){return a.start.localeCompare(b.start)});
-  $('blist2').innerHTML=bl.length?bl.map(function(x){return '<button class="card" data-blk="'+esc(x.id)+'"><div><div class="n">'+fmtD(x.start)+' t/m '+fmtD(minus1(x.end))+'</div><div class="m">'+esc(x.reden||'Geen reden ingevuld')+' · door '+esc(x.door||'')+'</div></div><div><span class="pill">Geblokkeerd</span></div></button>'}).join(''):'<div class="empty" style="padding:var(--space-lg) var(--space-sm)">Geen geblokkeerde periodes. Blokkeer een periode als de camper niet beschikbaar is, bijvoorbeeld voor onderhoud of eigen gebruik.</div>';
+  $('blist2').innerHTML=bl.length?bl.map(function(x){return '<button class="card" data-blk="'+esc(x.id)+'"><div><div class="n">'+fmtD(x.start)+' t/m '+fmtD(minus1(x.end))+'</div><div class="m">'+esc(x.reden||'Geen reden ingevuld')+', door '+esc(x.door||'')+'</div></div><div><span class="pill">Geblokkeerd</span></div></button>'}).join(''):'<div class="empty" style="padding:var(--space-lg) var(--space-sm)">Geen geblokkeerde periodes. Blokkeer een periode als de camper niet beschikbaar is, bijvoorbeeld voor onderhoud of eigen gebruik.</div>';
   [].forEach.call($('blist2').children,function(el){if(el.dataset.blk)el.addEventListener('click',function(){openBlk(el.dataset.blk)})});
 }
 function openBlk(id){

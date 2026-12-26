@@ -931,16 +931,6 @@
   "opt": false
  },
  {
-  "key": "over.tracker",
-  "label": "Resettracker: tekst",
-  "type": "para",
-  "pages": [
-   "over-ons"
-  ],
-  "group": "Over ons",
-  "opt": false
- },
- {
   "key": "over.slot_titel",
   "label": "Afsluiter: kop",
   "type": "text",
@@ -1137,8 +1127,8 @@
   "label": "Vuurtje aan het water (home bovenaan, camperpagina). Tip: vervang door een eigen foto van de camper",
   "type": "photo",
   "pages": [
-   "camper",
-   "index"
+   "index",
+   "camper"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1148,8 +1138,8 @@
   "label": "Thermosfles in de natuur (camperpagina bovenaan, home). Tip: vervang door een eigen foto van binnen in de camper",
   "type": "photo",
   "pages": [
-   "camper",
-   "index"
+   "index",
+   "camper"
   ],
   "group": "Foto’s",
   "opt": false
@@ -1198,9 +1188,10 @@
  },
  {
   "key": "foto.pad-huis",
-  "label": "Pad langs een sloot (over ons bovenaan)",
+  "label": "Pad langs een sloot (bovenaan Over ons en Hoe het werkt)",
   "type": "photo",
   "pages": [
+   "hoe-het-werkt",
    "over-ons"
   ],
   "group": "Foto’s",

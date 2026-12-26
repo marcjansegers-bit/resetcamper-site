@@ -38,7 +38,7 @@
 <main id="main">
 <header class="kop kop--plain on-dark"><div class="container">
 <div class="kop-text"><h1>Meld je aan voor de pilot</h1>
-<p class="lead" data-cms="boeken.lead">De eerste resets zijn in maart 2027. Vijf korte stappen, je betaalt nu niets en legt je nergens aan vast. Wij nemen persoonlijk contact met je op.</p></div>
+<p class="lead" data-cms="boeken.lead">De eerste resets zijn in maart 2027. Vijf korte stappen, je betaalt nu niets, en wij bevestigen je datum persoonlijk.</p></div>
 </div></header>
 
 <div class="container" id="bform-wrap">
@@ -64,12 +64,12 @@
 
 <div class="bsec"><div class="bsec-head"><span class="bsec-n" aria-hidden="true">3</span><h2>Wanneer?</h2></div><p class="hint" data-cms="boeken.wanneer">Kies in de kalender een vrije startdatum. Weet je nog geen datum? Kies dan een periode, dat is ook goed.</p>
 <div class="kal" id="kal" hidden>
-<div class="kal-head"><button type="button" class="kal-nav" id="kal-prev" aria-label="Vorige maand">&larr;</button><h3 class="kal-title" id="kal-title" aria-live="polite"></h3><button type="button" class="kal-nav" id="kal-next" aria-label="Volgende maand">&rarr;</button></div>
+<div class="kal-head"><button type="button" class="kal-nav" id="kal-prev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3 class="kal-title" id="kal-title" aria-live="polite"></h3><button type="button" class="kal-nav" id="kal-next" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <p class="kal-tip" id="kal-tip" role="status"></p>
 <div class="kal-grid" id="kal-grid" role="group" aria-labelledby="kal-title"></div>
 <ul class="kal-legend" aria-label="Uitleg kalender"><li><span class="kal-sw kal-sw--vrij"></span>Vrij</li><li><span class="kal-sw kal-sw--bezet"></span>Bezet</li><li><span class="kal-sw kal-sw--kies"></span>Jouw keuze</li></ul>
 <p class="kal-pick" id="kal-pick" aria-live="polite"></p>
-<p class="note" data-cms="boeken.kalender">Wij bevestigen je reservering persoonlijk. Tot die tijd houden we de datum niet voor je vast, en je betaalt nu niets.</p>
+<p class="note" data-cms="boeken.kalender">Wij bevestigen je datum persoonlijk. Tot die tijd houden we hem niet voor je vast.</p>
 </div>
 <input type="hidden" id="start" name="start">
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien, of kies hieronder een periode.</p></noscript>
@@ -92,7 +92,7 @@
 <label class="chk"><input type="checkbox" id="akkoord" name="akkoord" required aria-describedby="e-akkoord"> <span>Ik vind het goed dat De Resetcamper mijn gegevens gebruikt om contact met me op te nemen over deze aanvraag. <a class="nowrap" href="/privacy" target="_blank" rel="noopener">Lees ons privacybeleid</a>.</span></label>
 <div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="err" id="e-akkoord" role="alert">Vink dit aan om je aanvraag te versturen.</div>
-<button class="btn btn--quiet submit" type="submit">Verstuur aanvraag</button></div>
+<button class="btn submit" type="submit">Verstuur aanvraag</button></div>
 </div>
 
 <aside class="sum on-dark" aria-live="polite">
@@ -104,7 +104,7 @@
 </dl>
 <hr>
 <p class="k">Inbegrepen</p>
-<ul><li>Sfeervolle campervan van bestelbusformaat</li><li>Telefoonkluis en notitieboek</li><li>Kletspot, Tap out en werkplan</li><li>Hotspots en ontprikkelpodcast</li></ul>
+<ul><li>Sfeervolle campervan van bestelbusformaat</li><li>Telefoonkluis en notitieboek</li><li>Kletspot, Tap out en werkplan</li><li>Hotspots en Ontprikkelpodcast</li></ul>
 <hr>
 <p class="k">Prijs</p>
 <p>Volgt na de pilot</p>
@@ -122,7 +122,7 @@
 <ol class="next">
 <li id="t-mail">Bewaar je referentie. Dan weten we meteen over welke aanvraag het gaat.</li>
 <li>We nemen persoonlijk contact met je op.</li>
-<li>Samen lopen we de mogelijkheden door.</li>
+<li>Samen maken we de datum en de details rond.</li>
 </ol>
 <p class="t-tracker">Wil je alvast nadenken over waar je nu staat? <a href="https://resettracker.vercel.app">Doe de Resettracker</a>, dan kunnen we er in ons gesprek op ingaan als je dat wilt.</p>
 <div class="actions"><a class="link" href="/">Naar de homepage</a></div>
@@ -134,19 +134,6 @@
 <div class="mast"><span class="logo" role="img" aria-label="De Resetcamper"></span><p>Rust, ontmoeting en een nieuwe koers.</p></div>
 <nav aria-label="De site"><h2>De site</h2><ul><li><a href="/hoe-het-werkt">Hoe het werkt</a></li><li><a href="/camper">De camper</a></li><li><a href="/pilot">Pilot 2027</a></li><li><a href="/over-ons">Over ons</a></li><li><a href="/vragen">Vragen</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
 <div class="contact"><h2>Contact</h2><ul><li><a href="/boeken">Doe mee met de pilot</a></li><li><a href="mailto:Resetcamper@gmail.com">Resetcamper@gmail.com</a></li></ul><ul class="socials" data-cms="footer.socials" data-cms-opt></ul></div>
-<div class="signup" id="nieuws">
-<div class="signup-text"><h2 data-cms="nieuws.titel">Hou me op de hoogte</h2><p data-cms="nieuws.tekst">Af en toe nieuws over de pilot en de zomer van 2027. Geen spam, en afmelden kan altijd.</p></div>
-<form class="signup-f" id="signup" novalidate>
-<div class="signup-row"><label class="visually-hidden" for="s-email">E-mailadres</label><input class="field" type="email" id="s-email" name="email" autocomplete="email" placeholder="Je e-mailadres" required aria-describedby="s-msg"><button class="btn" type="submit">Inschrijven</button></div>
-<label class="chk"><input type="checkbox" id="s-ok" name="akkoord" required aria-describedby="s-msg"> <span>Ik wil nieuws ontvangen van De Resetcamper. <a href="/privacy">Privacy</a></span></label>
-<div class="visually-hidden" aria-hidden="true"><label>Website <input type="text" id="s-web" name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="signup-msg" id="s-msg" role="status"></p>
-</form>
-</div>
-<div class="tracker" id="resettracker-test">
-<div class="tracker-text"><h2 data-cms="tracker.titel">Waar sta jij nu?</h2><p data-cms="tracker.tekst">Doe de Resettracker: 40 korte uitspraken over fysiek, mentaal, sociaal en geestelijk, in ongeveer 10 minuten. Je ziet je uitslag meteen, met een eigen resetplan.</p></div>
-<p class="tracker-go" data-cms="tracker.link"><a href="https://resettracker.vercel.app">Doe de Resettracker</a></p>
-</div>
 <p class="fine">Je gegevens gebruiken we alleen voor je aanvraag en, als je dat wilt, voor ons nieuws. <a href="/privacy">Privacy</a></p>
 </div></footer>
 <script src="/site.js" defer></script>

@@ -1,7 +1,7 @@
 /* De Resetcamper: shared page script (nav, sticky booking button, old #links) */
 (function () {
   // Old links such as /#verhaal still land on the right page.
-  var old = { verhaal: '/over-ons', pakket: '/camper', tracker: '/over-ons#resettracker', pilot: '/pilot', vragen: '/vragen', privacy: '/privacy', boeken: '/boeken' };
+  var old = { verhaal: '/over-ons', pakket: '/camper', tracker: '/over-ons#resettracker-test', pilot: '/pilot', vragen: '/vragen', privacy: '/privacy', boeken: '/boeken' };
   var h = location.hash.slice(1);
   if ((location.pathname === '/' || /index(\.html)?$/.test(location.pathname)) && old[h]) { location.replace(old[h]); return; }
 
